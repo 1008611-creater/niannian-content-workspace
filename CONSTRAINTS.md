@@ -81,11 +81,53 @@
 |---|---|
 | 密钥零落盘 | `scripts/secret-scan.mjs` |
 | 结构完整 | `scripts/structure-check.mjs` |
+| 编码不损坏 | `scripts/encoding-check.mjs` |
 | 索引不漂移 | `scripts/index-check.mjs` |
 | ADR 索引不漂移 | `scripts/adr-check.mjs` |
+| 文档数字不漂移 | `scripts/doc-sync-check.mjs` |
 | 闸门可自证 | `scripts/gate-selftest.mjs`（跑 `tests/`） |
 | 磁盘残留凭据可盘点 | `scripts/disk-credential-audit.mjs` |
 | 红线文档存在 | `scripts/structure-check.mjs` |
 | 统一质量门 | `npm run verify` |
+
+---
+
+## 十一、编码与文档数字（S-015 / S-016）
+
+### 11.1 编码不损坏（S-015）
+
+「文件能打开」不等于「内容正确」。三类损坏不会让任何其他闸门失败，却会真实毁掉产物：
+
+1. **无效 UTF-8 字节 / U+FFFD 替换字符**：中文被按错误编码解码后又写回，原文永久丢失。
+   本仓库真实发生过：体检报告里的模型名变成乱码，画布启动入口整行路径损坏到无法执行。
+2. **UTF-8 BOM**：对 `.bat` / `.cmd` 会让第一行 `@echo off` 失效；
+   但对 `.ps1` 是 Windows PowerShell 5.1 读取非 ASCII 源码的必要条件。
+3. **CRLF 混入**：`.gitattributes` 已规定仓库内一律 LF，混入会产生「整文件变更」的假 diff。
+
+规则：
+
+| 场景 | 要求 |
+|---|---|
+| 仓库内所有文本文件 | 合法 UTF-8，且不含 U+FFFD |
+| 本仓库自有工程与组件 | 一律 UTF-8 无 BOM + LF |
+| `.bat` / `.cmd` | 纯 ASCII；含非 ASCII 必须先 `chcp 65001` |
+| 含非 ASCII 的 `.ps1` / `.psm1` | 必须带 UTF-8 BOM |
+
+`--fix` 只修「不丢信息」的问题（BOM 有无、CRLF 换行）。
+无效 UTF-8 与 U+FFFD 是**已经丢失的内容**，脚本绝不猜测原文，只报告并阻断。
+
+### 11.2 文档数字不漂移（S-016）
+
+文档里写死的「数字事实」最容易过期，而且过期了没人发现——因为它「读起来是对的」。
+本仓库真实发生过：闸门从 3 道扩到 5 道之后，四处文档仍写「三道闸门」，验收清单还写着旧的提交数与文件数。
+
+规则：
+
+| 数字类型 | 唯一真实来源 |
+|---|---|
+| 闸门数量 | `scripts/verify.mjs` 的 `GATES` 数组 |
+| 提交次数、扫描文件数、CI 运行次数 | 会随时间变化，必须标注为「记录时」快照 |
+
+能自动核对的必须自动核对，不靠人记。
 
 _建立：2026-09-17_

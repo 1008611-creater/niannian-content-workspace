@@ -9,13 +9,15 @@
     "node": ">=24"
   },
   "scripts": {
-    "verify": "node scripts/verify.mjs",
-    "test": "node --test tests/*.test.mjs",
+    "adr-check": "node scripts/adr-check.mjs",
+    "disk-audit": "node scripts/disk-credential-audit.mjs",
+    "doc-sync-check": "node scripts/doc-sync-check.mjs",
+    "encoding-check": "node scripts/encoding-check.mjs",
+    "index-check": "node scripts/index-check.mjs",
     "secret-scan": "node scripts/secret-scan.mjs",
     "structure-check": "node scripts/structure-check.mjs",
-    "index-check": "node scripts/index-check.mjs",
-    "adr-check": "node scripts/adr-check.mjs",
-    "disk-audit": "node scripts/disk-credential-audit.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
     "ssh2": "^1.17.0"

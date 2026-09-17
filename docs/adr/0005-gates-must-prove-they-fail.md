@@ -23,7 +23,7 @@ CI 依然全绿，红线 S-010 已经失效，**而且不会有任何报错**。
 
 1. `tests/gates.test.mjs` 用 Node 内置测试运行器写反向用例
 2. `scripts/gate-selftest.mjs` 把它挂成一道闸门
-3. 自测作为第五道闸门进入 `npm run verify`
+3. 自测作为**最后一道**闸门进入 `npm run verify`（顺序会随新增闸门变化，不写死序号）
 4. 新增具名契约 **S-014（闸门可自证）**
 
 ## 理由

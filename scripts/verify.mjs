@@ -13,8 +13,10 @@ import { spawnSync } from "node:child_process";
 const GATES = [
   { label: "密钥扫描（S-010）", script: "scripts/secret-scan.mjs" },
   { label: "工程骨架完整性（S-011）", script: "scripts/structure-check.mjs" },
+  { label: "编码与换行完整性（S-015）", script: "scripts/encoding-check.mjs" },
   { label: "索引一致性（S-013）", script: "scripts/index-check.mjs" },
   { label: "ADR 索引一致性（S-013）", script: "scripts/adr-check.mjs" },
+  { label: "文档数字不漂移（S-016）", script: "scripts/doc-sync-check.mjs" },
   { label: "闸门自测（S-014）", script: "scripts/gate-selftest.mjs" },
 ];
 
