@@ -106,6 +106,48 @@
 - **验证**：`docs/INDEX.md` 可索引到；每个提示词标注适用阶段与完成条件
 - **状态**：已完成
 
+### T12 闸门自证（L2）
+
+- **输入**：闸门全绿但无法证明「违规时会失败」，扫描器正则写错会静默失效
+- **产物**：`tests/gates.test.mjs`、`scripts/gate-selftest.mjs`
+- **内容**：每道闸门配反向用例；自测作为第五道闸门进入 `npm run verify`
+- **验证**：13 条用例全绿，含「植入明文密钥必须失败」「不回显完整密钥」
+- **决策记录**：`docs/adr/0005-gates-must-prove-they-fail.md`
+- **状态**：已完成
+
+### T13 ADR 索引闸门（L2）
+
+- **输入**：`docs/adr/README.md` 的索引表出现重复行，无人发现
+- **产物**：`scripts/adr-check.mjs`
+- **内容**：校验索引表与 ADR 文件双向一一对应、编号不重复、每篇有状态与日期行
+- **验证**：删掉重复行后全绿；人为制造漏登记时返回非 0
+- **状态**：已完成
+
+### T14 磁盘凭据盘点（L3）
+
+- **输入**：文档里的残留凭据清单是概括写法，数字与实际不符
+- **产物**：`scripts/disk-credential-audit.mjs`
+- **内容**：只统计不回显，覆盖 `outputs/`、`SOP/multica-workspaces/`、`.workbuddy/`、`99_归档_临时/`
+- **验证**：实测四个区域共 37 个文件；`git ls-files` 与 `git log --all` 对这些目录命中数为 0
+- **状态**：已完成
+
+### T15 运维手册（L1）
+
+- **输入**：故障处理知识散落在多个文档，出事时找不到
+- **产物**：`docs/runbook.md`
+- **内容**：开工前检查、故障排查、密钥处置、质量门失败处理、回滚、发布与付费边界
+- **验证**：`docs/INDEX.md` 可索引到
+- **状态**：已完成
+
+### T16 生成器跟随骨架（L2）
+
+- **输入**：新增闸门后，生成器产出的新项目过不了自己的质量门
+- **产物**：`scripts/new-project.mjs`、`templates/project-doc-stubs/runbook.md`、
+  `templates/project-doc-stubs/credential-quarantine-log.md`
+- **内容**：生成器同步产出新脚本与文档空壳；ADR 索引按实际生成内容产出，不照抄
+- **验证**：生成到临时目录后 `npm run verify` 五道闸门全绿；该检查已固化为自动化用例
+- **状态**：已完成
+
 ---
 
 ## 依赖关系

@@ -10,6 +10,7 @@
 ## 一、安全
 
 - **密钥零落盘（S-010）**：密码、Token、Cookie、API Key 不写入源码、不写入工作区文件、不提交 Git。
+- **闸门可自证（S-014）**：每道闸门必须有反向用例。只证明「干净时通过」不算数，必须证明「违规时会失败」。
 - 密钥只能来自环境变量或工作区外的凭据存储。
 - 脚本读取密钥失败时必须**明确报错退出**，不得使用默认值兜底。
 - 发现疑似密钥文件：立即移出工作区到 `E:\codex\_quarantine\`，登记到隔离记录，**不把密钥内容写进任何文档**。
@@ -81,6 +82,9 @@
 | 密钥零落盘 | `scripts/secret-scan.mjs` |
 | 结构完整 | `scripts/structure-check.mjs` |
 | 索引不漂移 | `scripts/index-check.mjs` |
+| ADR 索引不漂移 | `scripts/adr-check.mjs` |
+| 闸门可自证 | `scripts/gate-selftest.mjs`（跑 `tests/`） |
+| 磁盘残留凭据可盘点 | `scripts/disk-credential-audit.mjs` |
 | 红线文档存在 | `scripts/structure-check.mjs` |
 | 统一质量门 | `npm run verify` |
 
