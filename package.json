@@ -1,0 +1,20 @@
+{
+  "name": "claw",
+  "version": "1.0.0",
+  "private": true,
+  "description": "念念内容生产工作区：工程骨架、质量闸门与生产流水线控制台",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "test": "node scripts/verify.mjs",
+    "secret-scan": "node scripts/secret-scan.mjs",
+    "structure-check": "node scripts/structure-check.mjs"
+  },
+  "dependencies": {
+    "ssh2": "^1.17.0"
+  }
+}

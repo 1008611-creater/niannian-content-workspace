@@ -1,0 +1,284 @@
+{
+  "count": 454,
+  "unique_content": 263,
+  "duplicate_files": 379,
+  "duplicate_groups": 188,
+  "same_name_groups": 188,
+  "by_root": {
+    "C:/Users/lsb/.codex/skills": 204,
+    "C:/Users/lsb/.agents/skills": 29,
+    "C:/Users/lsb/.workbuddy/skills": 221
+  },
+  "top_desc": [
+    {
+      "path": "C:/Users/lsb/.codex/skills\\.system\\imagegen\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "imagegen",
+      "desc": "",
+      "desc_len": 0,
+      "size": 23963,
+      "sha": "59981d23519222bcecf1be48bb37730bbc50539ceb0e35ad09fcef98a3df19d3"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\.system\\openai-docs\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "openai-docs",
+      "desc": "",
+      "desc_len": 0,
+      "size": 22804,
+      "sha": "9914a79e6e1bd70d780b777e9019677af0eba60bbdfac3b7fe9b0407f16b5cc4"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\.system\\plugin-creator\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "plugin-creator",
+      "desc": "",
+      "desc_len": 0,
+      "size": 11036,
+      "sha": "8fd56316b2c49cbdc657a5d197967a233018e1fada65b00a5dd030dce6499a6e"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\.system\\review-agent\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "review-agent",
+      "desc": "",
+      "desc_len": 0,
+      "size": 2659,
+      "sha": "07079efd0dc76f05fade424e5dfb048dce1de2df7626e1a4f56292a4f3f92228"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\.system\\skill-creator\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "skill-creator",
+      "desc": "",
+      "desc_len": 0,
+      "size": 21897,
+      "sha": "da44c88f6b3845a8fa8c60792ec9a722110a55a9793c279757b48fefb11f819c"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\.system\\skill-installer\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "skill-installer",
+      "desc": "",
+      "desc_len": 0,
+      "size": 3367,
+      "sha": "d68b77e5bbb34dedab89d134da52855f140fc4b4299b80104f534e3b9e98f8ee"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\agent-team-workflow\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "agent-team-workflow",
+      "desc": "",
+      "desc_len": 0,
+      "size": 6807,
+      "sha": "bc9b49ce2a9b7f644f0187acd04017c0c7f79915a4dfdbcac0697e8a87bbbbb1"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\ai-native-collaboration\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "ai-native-collaboration",
+      "desc": "",
+      "desc_len": 0,
+      "size": 1764,
+      "sha": "2e91fc99bf8bda95e13497f72866d9595c4eafa14b2039b8c1282be251f92472"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\ai-video-asset-production\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "ai-video-asset-production",
+      "desc": "",
+      "desc_len": 0,
+      "size": 3548,
+      "sha": "2d2f5a43380701b03a4d5aa999c665969d573fa8951c10807a42f3e7d4a5b8cb"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\ai-video-asset-prompts\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "ai-video-asset-prompts",
+      "desc": "",
+      "desc_len": 0,
+      "size": 2350,
+      "sha": "1d585389b992ac2f44baff231c25ac9bec2db8c422ef69bf5ea44564089c1150"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\ai-video-champion-handoff\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "ai-video-champion-handoff",
+      "desc": "",
+      "desc_len": 0,
+      "size": 4340,
+      "sha": "3d56e2579d561108810159474df3a674fbaac98abaf8f3c64982adf65ac76f2e"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\ai-video-fundamentals-skill\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "ai-video-fundamentals-skill",
+      "desc": "",
+      "desc_len": 0,
+      "size": 4263,
+      "sha": "f8e8e4b8cd67bc5aea9177ab22171c23d57c42789e73b3e471be2a093e4176ec"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\ai-video-novel-creation-v1\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "ai-video-novel-creation-v1",
+      "desc": "",
+      "desc_len": 0,
+      "size": 17693,
+      "sha": "dfe876fdbe44335ec32d8d26e37f375547c5cfb959e857c46981d454307a39ed"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\ai-video-novel-to-script\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "ai-video-novel-to-script",
+      "desc": "",
+      "desc_len": 0,
+      "size": 2322,
+      "sha": "8b5345abfdc5f2e598de767a13d4e759964d9cbf48c830af05209d418f161516"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\ai-video-skill-route-index\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "ai-video-skill-route-index",
+      "desc": "",
+      "desc_len": 0,
+      "size": 2105,
+      "sha": "e94d49d818d4b71898d8d0f14f53e4de12e3533854c347a7156efbfe64e4e41f"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\apiskill\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "apiskill",
+      "desc": "",
+      "desc_len": 0,
+      "size": 5329,
+      "sha": "359710194eb2e51fced86ea463b5562afe5a52abf351747b1e5ea27b8db36d20"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\apiskill\\assets\\dola-desktop-api\\.venv\\Lib\\site-packages\\fastapi\\.agents\\skills\\fastapi\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "fastapi",
+      "desc": "",
+      "desc_len": 0,
+      "size": 13665,
+      "sha": "833e99b101b657690f44e9d6cab5d77b6b31dbf477e1fb64b5b7b8da27095917"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\apiskill\\assets\\dola-desktop-api\\node_modules\\playwright-core\\lib\\tools\\cli-client\\skill\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "skill",
+      "desc": "",
+      "desc_len": 0,
+      "size": 11867,
+      "sha": "b4c81c39e39f30e4790607e57b12283878f3751daca9c0e44f301899f2108b13"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\apiskill\\assets\\dola-desktop-api\\node_modules\\playwright-core\\lib\\tools\\trace\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "trace",
+      "desc": "",
+      "desc_len": 0,
+      "size": 4706,
+      "sha": "df85506bfa8a445c961efa1ac244cca733667b717711bcc99c1f93994c29d5dc"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\astorie-seedance2-channel\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "astorie-seedance2-channel",
+      "desc": "",
+      "desc_len": 0,
+      "size": 2846,
+      "sha": "e4c1ec217501f8ecfc51a0d6fdccc60f9eb4c3103fb8ffdcb2626a76a6a1eb8a"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\audit-master-thread\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "audit-master-thread",
+      "desc": "",
+      "desc_len": 0,
+      "size": 2122,
+      "sha": "982ba435fbe52fdc0c1a055e11b826ed6d2da30353a628b7a045f3fa3604cde1"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\beecode-image2\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "beecode-image2",
+      "desc": "",
+      "desc_len": 0,
+      "size": 3223,
+      "sha": "3e73627573534e46fb16240dc97e05159e2069d2b54ad3dbea85fada58ea96c3"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\canvas-image-generation-reliable\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "canvas-image-generation-reliable",
+      "desc": "",
+      "desc_len": 0,
+      "size": 3328,
+      "sha": "bfc20e2dd7ce1d2cfd0ee272a03624292901c5f8aca68c18a17c37f74bd4cd5c"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\chaoge-assets-trial\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "chaoge-assets-trial",
+      "desc": "",
+      "desc_len": 0,
+      "size": 3582,
+      "sha": "623c3859514d1c7ff71730248a380f56ba25f1aafe3bd5f764b885ac378a710a"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\chinese-celestial-palace\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "chinese-celestial-palace",
+      "desc": "",
+      "desc_len": 0,
+      "size": 5845,
+      "sha": "f47fd40871d56dfebd37e44017cd5fcf4a5d9c44f2988f5d863c4f14b611802a"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\cinematic-video-prompt\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "cinematic-video-prompt",
+      "desc": "",
+      "desc_len": 0,
+      "size": 3582,
+      "sha": "6b434753d3f5d7e5f133cc7d09e6033c5a183f952f507eb5127f3504f82f8a7e"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\codex-agent-mem\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "codex-agent-mem",
+      "desc": "",
+      "desc_len": 0,
+      "size": 3697,
+      "sha": "3e59420c084c9e216eadf53dd700763dd171830c84f03d66b7ba7e88d801f876"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\commerce-web-acceleration\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "commerce-web-acceleration",
+      "desc": "",
+      "desc_len": 0,
+      "size": 14170,
+      "sha": "563c594d1a3815a192b3e700463610349fddc3cfdcfcbcf9ae467773e2788fa5"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\computer-accelerator\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "computer-accelerator",
+      "desc": "",
+      "desc_len": 0,
+      "size": 10059,
+      "sha": "160d4a1b5f65d81aa38f106bca39b7b1a577111bb21a017c93e1793715b8344c"
+    },
+    {
+      "path": "C:/Users/lsb/.codex/skills\\deepseek-vision\\SKILL.md",
+      "dir": "C:/Users/lsb/.codex/skills",
+      "name": "deepseek-vision",
+      "desc": "",
+      "desc_len": 0,
+      "size": 2501,
+      "sha": "3ffb2d4b089108cdf01c58d6f246266a990cdbed4c1e80558bdd8f43b4d17a40"
+    }
+  ]
+}

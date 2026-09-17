@@ -1,0 +1,7 @@
+C://Users//lsb//.multica DESKTOP-OMI2AR3\CodexSandboxUsers:(I)(OI)(CI)(M,DC)
+                         S-1-5-21-2331209710-3942239172-1051477813-3968549230:(I)(OI)(CI)(M,DC)
+                         NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                         BUILTIN\Administrators:(I)(OI)(CI)(F)
+                         DESKTOP-OMI2AR3\lsb:(I)(OI)(CI)(F)
+
+已成功处理 1 个文件; 处理 0 个文件时失败

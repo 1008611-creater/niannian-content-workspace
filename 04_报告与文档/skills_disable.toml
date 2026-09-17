@@ -1,0 +1,116 @@
+
+# ---- skill 预算管理：禁用 description 过长的 skill（2026-08-28）----
+# 背景：Codex 的初始 skills 列表占用模型上下文的 2%（硬编码，无法配置）。
+# 本机 skill 过多导致超预算，Codex 会丢弃全部 description，技能等于全废。
+# 下面这些 description 最长的被禁用以腾出预算；文件未删除，需要时把 enabled 改回 true 即可。
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/embedded-captions/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/impeccable/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/remotion-to-hyperframes/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/talking-head-recut/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/pr-to-video/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/product-launch-video/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/faceless-explainer/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/website-to-video/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/music-to-video/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/ui-ux-pro-max/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/hyperframes-media/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/hyperframes-animation/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/hyperframes-cli/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/xlsx/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/hyperframes-registry/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/media-use/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/frontend-taste-router/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/hyperframes-creative/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/hyperframes-core/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/email-drafter/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/csv-pipeline/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.codex/skills/design-xianxia-celestial-shots/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/pdf/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.codex/skills/i-have-adhd/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.codex/skills/mj-tiangong-imagegen/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/web-scraper/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.agents/skills/image-ocr/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "C:/Users/lsb/.codex/skills/sd2.5-tiangong-manju/SKILL.md"
+enabled = false

@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------------------
+# Claw 工作区 .gitignore
+#
+# 原则：只有"规则、脚本、索引、文档"进仓库。
+# 生产产物、临时目录、凭据、第三方仓库副本一律不进。
+# ---------------------------------------------------------------------------
+
+# --- 运行时与依赖 ---
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pnpm-store/
+
+# --- 日志与本地状态 ---
+*.log
+logs/
+run/
+.DS_Store
+Thumbs.db
+
+# --- 部署缓存 ---
+.vercel/
+.next/
+dist/
+build/
+
+# --- 生产产物与临时区（体积大 / 含真实凭据 / 不属于本项目） ---
+outputs/
+99_归档_临时/
+08_其他项目/
+01_画布与验收/
+.workbuddy/
+收件箱/
+
+# --- engine 下的大块第三方与运行时目录 ---
+engine/.chrome-canvas/
+engine/canvas-agent/
+engine/_garden-skills/
+engine/_h3easy-src/
+engine/_*.txt
+engine/_*.json
+engine/_*.html
+
+# --- knowledge-base 只保留源文档 ---
+knowledge-base/site/
+knowledge-base/kb.tar.gz
+
+# --- SOP 只保留方法论文档 ---
+SOP/multica-workspaces/
+SOP/multica-skill.zip
+SOP/recovery-20260831-modified-backup/
+
+# --- 数据库副产物 ---
+*.sqlite-wal
+*.sqlite-shm
+
+# --- 一次性工具与探针 ---
+.ssh-toolkit/
+bin/*.exe
+scripts/_keyfix.mjs
+
+# --- 凭据类文件（红线 S-010：绝不进仓库） ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.jks
+credentials.json
+*-credentials.json
+*-config-backup-*.json
+*-profile-config-backup-*.json

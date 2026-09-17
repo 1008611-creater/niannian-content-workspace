@@ -1,0 +1,95 @@
+project: 念念内容生产
+updated: 2026-09-16
+purpose: 抖音短内容冷启动 -> 天宫漫剧IP -> AI内容生产服务
+workspace: E:\WORKBUDDY\Claw
+command_console: E:\codex\multica\projects\天宫漫剧   # 项目身份用不可变 project_id，禁止用线程标题判定
+
+first_stage:
+  platform: 抖音
+  direction: AI视觉内容+制片幕后
+  cadence: daily_1_for_30_days
+  success: 稳定日更并获得真实后台数据
+  user_action: 最终审美、付费确认、本人发布
+
+services:
+  mj_bridge:
+    url: http://127.0.0.1:8765
+    status: running
+    bridge: "2026-09-14.5"
+    checked: 2026-09-16
+    selfheal: fixed_20260916
+    note: 掉线自愈的第二个根因（启动脚本文件头两个重复 BOM）已修，看护日志已出现 RECOVERED
+  mj_watchdog:
+    status: running
+    interval_sec: 300
+    autostart: installed
+    log: E:\codex\multica\mj-automation\run\logs\watchdog.log
+    note: 桥健康时保持安静，这是设计行为，不是卡死
+  canvas_agent:
+    url: http://127.0.0.1:17371
+    status: running
+    protocol: 6
+    canvas_connected: false
+    note: Agent 在跑但画布网页侧未连上（clients=0）；需用户在网页 Agent 面板点一次连接
+  multica_daemon:
+    status: not_running
+    note: 守护进程已停；阶段 0 未开始
+  proxy:
+    url: 127.0.0.1:7897
+    status: online
+    checked: 2026-09-16
+
+canvas:
+  site: https://hb.cauai.fun
+  knowledge_base: https://hb.cauai.fun/kb/
+  agent_dir: 画布Agent
+  agent_config: C:\Users\lsb\.infinite-canvas\canvas-agent.json
+  import_package: 01_画布与验收\画布导入包\天宫漫剧-第一批验收13张-画布导入-20260914.zip
+
+tiangong_acceptance:
+  project_dir: E:\codex\multica\projects\天宫漫剧
+  image_count: 13
+  accepted: [M07, M08]
+  accepted_other_channel: [M11, M12, M13, M14, M15, M16, M17]
+  pending_user_review: [M01, M02, M03, M04, M05, M06, M09, M10]
+  status: ready_for_user_review
+
+mj:
+  index: 02_MJ自动化
+  capability_docs: 02_MJ自动化\能力文档
+  status_doc: 02_MJ自动化\能力文档\06_MJ稳定产出-当前状态_20260916.md
+  ledger_reconcile: 02_MJ自动化\能力文档\07_台账对账_20260916.md
+  ledger: E:\codex\multica\mj-automation\receipts\mxai-tasks.jsonl
+  status: chain_verified_except_paid_e2e
+  verified_free: [health, lint, env, netstat, autostart, aspect_gate, content_verify, receipt_ledger, page_probe]
+  probe_20260916: 卡片20张 / 积分3193 / 9:16已选中 / 登录态有效（免费，未出图）
+  blockers:
+    - 付费出图端到端未验证（需报数量/用途/成本并取得当次确认）
+  risks:
+    - 提示词过长会被平台翻译环节判失败（实测2次，积分自动退回）；人物设定图模板最易触发
+    - 免费自检尚不能提前扫出该类风险（lint-prompt 只覆盖全大写缩写与连字符词）
+  not_blockers:
+    - 三条 queued 的图已出好且与验收图哈希一致，不要重跑
+  cost_per_image_points: 6
+
+multica:
+  workspace: E:\codex\multica
+  materials: 03_Multica
+  status: materials_organized_not_started
+  stage: 阶段0 未开始
+
+workspace_hygiene:
+  status: cleaned_20260916
+  root_entries: 23
+  quarantine: E:\codex\_quarantine\Claw-20260916
+  quarantine_reason: 含真实凭据的历史文件与 Vercel 构建快照
+  last_pass: 2026-09-16 清理 4 处空残留目录并修正 3 处陈旧路径
+
+next_actions:
+  - 用户授权：真实出图端到端测试 1 张（约 6 积分）
+  - 用户拍板：M03/M04 两条 receipt_pending 改标 page_reported_failed（已查明平台判失败，建议改）
+  - 用户拍板：出图前自检加一道提示词长度闸门（免费）
+  - 用户拍板：人物设定图提示词瘦身，降低翻译歧义概率（免费，改完先给用户过目）
+  - 用户操作：画布网页点一次连接，打通画布读写
+  - 用户操作：启动 Multica 阶段0（代理在线 -> 运行时可用 -> 并发 1 改 3）
+  - 画布打通后：把 13 张验收图导入画布逐张判定
