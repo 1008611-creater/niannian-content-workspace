@@ -22,6 +22,6 @@
 1. **代理没开 → MJ 和 Multica 全部卡住。** 任务集体不动时先查这条。
 2. 画布 Agent 进程在跑，但画布网页没连上时，`clients` 会是 0。需要在网页右上角 Agent 面板点一次 Connect。
 3. Multica 守护进程的日志里出现 `proxyconnect ... actively refused`，就是代理没开。
-4. 画布 Agent 启动脚本：`画布Agent\启动画布Agent.ps1`（双击即可，会自动开画布并带上连接参数）。
+4. 画布 Agent 启动脚本：双击 `画布Agent\启动画布Agent.bat`（纯 ASCII 包装，内部调用 `start-canvas-agent.ps1`，会自动开画布并带上连接参数）。旧的 `启动画布Agent.ps1` 是历史文件，已不再使用。
 
 _更新：2026-09-16_
