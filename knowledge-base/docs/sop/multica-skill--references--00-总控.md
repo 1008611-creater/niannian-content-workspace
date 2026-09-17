@@ -24,7 +24,7 @@ node daily_scan.cjs
 C:/Users/lsb/.workbuddy/binaries/node/versions/22.22.2-2/node.exe E:/WORKBUDDY/Claw/SOP/engine/daily_scan.cjs
 ```
 
-这一步**不调用任何模型、不花一分钱**，把磁盘、网关、git、站点、roadmap、skill 预算全查一遍，
+这一步**不调用任何模型、不花一分钱**，把磁盘、LLM 通路、git、站点、roadmap、skill 预算全查一遍，
 直接输出一张「今日决策卡」。
 
 > 想省事就双击同目录的 `每日体检.cmd`（若已生成）。
@@ -66,7 +66,7 @@ C:/Users/lsb/.workbuddy/binaries/node/versions/22.22.2-2/node.exe E:/WORKBUDDY/C
 
 | 层 | 干什么 | 单次成本 | 谁来做 |
 |---|---|---|---|
-| **L0** | 磁盘 / 网关 / git / 站点 / 清单扫描 | **0** | `daily_scan.cjs`（脚本） |
+| **L0** | 磁盘 / LLM 通路 / git / 站点 / 清单扫描 | **0** | `daily_scan.cjs`（脚本） |
 | **L1** | 状态汇总、变更检测、格式化报告 | 很低 | 小模型 / 短上下文 |
 | **L2** | 真正的分析、创作、修复、决策 | 高 | 大模型 / 长上下文 |
 
@@ -83,7 +83,7 @@ C:/Users/lsb/.workbuddy/binaries/node/versions/22.22.2-2/node.exe E:/WORKBUDDY/C
 1. **`api.asxs.top` 从生产机完全不可达** → text 文本节点做不通
 2. **dola 本地服务 `127.0.0.1:18091` 未部署** → dola 视频链路阻断
 3. **h3 图像节点路由 bug**（`server.js:8568-8572` 中 `job.nodeType==='image'` 一律提交给 image 渠道）
-4. **`gpt-5.6-sol` 模型级不可用**（经网关 60s 超时 2/2，直连上游反而通）
+4. **`gpt-5.6-sol` 模型级不可用**（直连上游也不稳，2026-09-17 复测仍不推荐）
 
 处理方式：让自动化**先检查卡点是否解除**，没解除就跳过该任务去做别的。
 体检引擎已在 roadmap 检查里做这个判断。
@@ -94,8 +94,10 @@ C:/Users/lsb/.workbuddy/binaries/node/versions/22.22.2-2/node.exe E:/WORKBUDDY/C
 
 这些不在每日流程里，遇到就得马上处理：
 
-- **网关 20128 没监听** → Codex 和 Multica 同时挂。按 `03-技术栈速查.md` 的网关章节恢复。
-  （2026-08-31 就撞过一次：最后日志停在 8月9日，端口没人监听。已拉起。）
+- **LLM 调用不通** → Codex 和 Multica 同时挂。先探活上游：
+  `curl -s -o NUL -w "%{http_code}" --max-time 15 https://mcgrox.top/v1/models`
+  （401/403 也算链路活着）。详见 `03-技术栈速查.md` 的 LLM 通路章节。
+  > 2026-09-17：OmniRoute 网关已整体删除，**不要再去找 20128**。
 - **工作区文件大量消失** → 环境的分支/清理机制误删。
   `git status` 若出现成百上千个 `D`，**先别 commit**，先备份真改动再恢复。
   完整流程见 [`05-常见故障急救.md`](./05-常见故障急救.md)。

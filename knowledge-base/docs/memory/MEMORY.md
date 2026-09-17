@@ -67,10 +67,20 @@
 - 复利账本在 09 文档里，每次使用 +1；高频 SOP 优先升级为自动化。
 - 写新 SOP 前必查 `SOP/skill-inventory.md` 和账本，已有的一律更新不新建。
 
-## Multica / OmniRoute 现状（2026-09-03 全绿）
-- 组合1：模型名 `1`，三节点（deepseek1 主 + codebuddy-cn 备 + zzz 备），maxRetries=2；5 智能体 model 均为 `1`。⚠️ **2026-09-07 实测这条已失效：OmniRoute 网关里不存在名为 `1` 的组合，用它必报 `404 No active credentials for provider: codex`（裸名被解析成不存在的 provider）。Mika 现已改为 `omni-safe`（deepseek-v4-flash / qwen3.8-max / glm-5.2，priority 三节点，实测 200）。铁律：改 Multica/Codex 模型名前，必须先在网关实测 `POST /v1/responses` 返回 200，文档里的名字会过期。**
+## Multica / LLM 通路现状（2026-09-17 起：OmniRoute 已删除）
+
+> **本节 2026-09-17 重写。** OmniRoute 聚合网关（`127.0.0.1:20128`）连同 `.omniroute` 目录、
+> npm 包、命令入口、开机启动项**已整体删除**，LLM 统一**直连 McGrox**（`https://mcgrox.top/v1`）。
+> 下面保留的旧条目一律视为**历史快照**，命令作废。
+
+- **当前 LLM 通路**：直连 McGrox。探活 `curl -s -o NUL -w "%{http_code}" --max-time 15 https://mcgrox.top/v1/models`
+  （`401/403` 也算链路活着）。**Key 只进环境变量，绝不落盘到工作区。**
+- **模型名规则（仍然有效）**：Multica/Codex 的 model 必须与 `~/.codex/config.toml` 里
+  `model_provider` 指向的段配套；写裸名会被解析成不存在的 provider，报
+  `404 No active credentials for provider: xxx`。**改名前先实测一次，文档里的名字会过期。**
 - token：已轮换（旧 token 作废），守护进程自动续期，config.json 里的 token 是唯一有效值；脚本从 config.json 动态读，无需硬编码。
 - 守护进程稳定启动方式：`E:\WORKBUDDY\Claw\multica-daemon-start.bat`（先清死代理变量 127.0.0.1:7897）+ 计划任务（绕开沙箱进程树清理）。
-- 网关 127.0.0.1:20128 只收 HTTPS；探测必须 `curl -k https://`。
-- 桌面程序重启后必查 model 字段是否被重置（跑 multica_set_all_models.cjs）。
-- 完整坑与流程：`E:\WORKBUDDY\Claw\Multica上手包.md` + skill `local-agent-windows-troubleshooting`。
+- ~~网关 127.0.0.1:20128 只收 HTTPS；探测必须 `curl -k https://`。~~ **作废**：网关已删除。
+- ~~桌面程序重启后必查 model 字段是否被重置（跑 multica_set_all_models.cjs）。~~ **部分作废**：
+  脚本默认值还是旧组合名 `1`，**不要直接跑**；确需批量改模型时先确认目标 provider 与模型名。
+- 完整坑与流程：`SOP\17-故障与运维一册.md` 第二节（LLM 通路）+ `E:\WORKBUDDY\Claw\03_Multica\Multica上手包.md`（OmniRoute 段落为历史快照）。

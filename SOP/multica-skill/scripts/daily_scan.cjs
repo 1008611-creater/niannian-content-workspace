@@ -36,8 +36,13 @@ const CONFIG = {
   // 磁盘告警阈值（剩余空间低于此值告警）
   diskWarnGB: 50,
 
-  // OmniRoute 网关
-  gateway: { port: 20128, db: path.join(HOME, '.omniroute', 'storage.sqlite') },
+  // LLM 中转探活（2026-09-17：OmniRoute 已删除，LLM 统一直连 McGrox）
+  llm: { url: 'https://mcgrox.top/v1/models', timeoutMs: 15000 },
+  // OmniRoute 残留哨兵：真删干净了就不该再命中；命中说明旧聚合网关又回来了
+  omnirouteResidue: {
+    dirs: [path.join(HOME, '.omniroute')],
+    ports: [20128, 20129, 20140],
+  },
 
   // 要体检的 git 仓库（本地路径 -> 显示名）
   repos: [
@@ -180,79 +185,56 @@ function checkDisk() {
 }
 
 // ==========================================================================
-// 检查项 2：OmniRoute 网关（Codex + Multica 的生命线）
+// 检查项 2：LLM 通路 + OmniRoute 残留哨兵
+// --------------------------------------------------------------------------
+// 2026-09-17 变更：OmniRoute 聚合网关已整体删除（LLM 直连 McGrox）。
+// 旧检查项盯着 :20128 + ~/.omniroute/storage.sqlite，删干净之后它会天天报
+// 「网关未监听」——那是假警报，会训练人忽略体检报告。所以改成两件事：
+//   2.1 残留哨兵：真删干净就不该命中；命中 = 旧网关又回来了，要处理
+//   2.2 真实 LLM 通路：探 McGrox（无 key 时 401 也算通，只证明链路活着）
 // ==========================================================================
-function checkGateway() {
+function checkLLM() {
   const lines = [];
-  // 2.1 端口是否在监听
-  const listening = safe(() => {
-    const out = execSync('netstat -ano', { encoding: 'utf8', timeout: 10000 });
-    return out.split(/\r?\n/).some(l => l.includes(`:${CONFIG.gateway.port}`) && /listen/i.test(l));
-  }, false);
 
-  if (listening) {
-    ok(`OmniRoute 网关在监听 :${CONFIG.gateway.port}`);
-    lines.push(`  ✓ 网关 :${CONFIG.gateway.port} 正在监听`);
+  // 2.1 OmniRoute 残留哨兵
+  const residue = [];
+  for (const d of CONFIG.omnirouteResidue.dirs) {
+    if (fs.existsSync(d)) residue.push(`目录 ${d}`);
+  }
+  const netstat = safe(() => execSync('netstat -ano', { encoding: 'utf8', timeout: 10000 }), '');
+  for (const port of CONFIG.omnirouteResidue.ports) {
+    if (netstat.split(/\r?\n/).some(l => l.includes(`:${port}`) && /listen/i.test(l))) {
+      residue.push(`端口 :${port} 在监听`);
+    }
+  }
+  if (residue.length) {
+    warn(`OmniRoute 残留复现（应已删除）：${residue.join('；')}`);
+    lines.push(`  ⚠ OmniRoute 残留：${residue.join('；')}`);
   } else {
-    bad(`OmniRoute 网关未监听 :${CONFIG.gateway.port}（Codex 与 Multica 都会挂）`);
-    lines.push(`  ✗ 网关 :${CONFIG.gateway.port} 未监听`);
-    return lines.join('\n');
+    ok('OmniRoute 已彻底清除（无目录、无监听端口）');
+    lines.push('  ✓ OmniRoute 无残留（目录 / 端口 均无）');
   }
 
-  // 2.2 连接池状态（读 sqlite，不调模型）
-  const dbPath = CONFIG.gateway.db;
-  if (!fs.existsSync(dbPath)) {
-    warn(`网关数据库不存在：${dbPath}`);
-    lines.push('  ⚠ 未找到网关数据库');
-    return lines.join('\n');
-  }
-  let db = null;
+  // 2.2 LLM 通路探活
+  const started = Date.now();
   try {
-    const Database = require('C:/Users/lsb/AppData/Roaming/npm/node_modules/omniroute/node_modules/better-sqlite3');
-    db = new Database(dbPath, { readonly: true });
-    // 注意：字段名是 is_active 不是 active（表结构实测）
-    const rows = db.prepare(`
-      SELECT name, is_active, priority, test_status, provider
-      FROM provider_connections
-      ORDER BY provider, priority
-    `).all();
-    const psdRows = db.prepare(`
-      SELECT name, provider_specific_data FROM provider_connections
-    `).all();
-
-    const urlOf = {};
-    for (const r of psdRows) {
-      const u = safe(() => JSON.parse(r.provider_specific_data || '{}').baseUrl, null);
-      if (u) urlOf[r.name] = u;
-    }
-
-    const grouped = {};
-    for (const r of rows) {
-      (grouped[r.provider] ||= []).push(r);
-    }
-    const erring = [];   // 跨 provider 累加，循环外要用
-    for (const [prov, list] of Object.entries(grouped)) {
-      const live = list.filter(r => r.is_active === 1);
-      erring.push(...live.filter(r => r.test_status && !/^(active|ok|healthy)$/i.test(String(r.test_status))));
-      lines.push(`  · ${prov}: ${live.length}/${list.length} 条启用`);
-      for (const r of list.slice(0, 8)) {
-        const st = r.is_active === 1 ? '启' : '停';
-        const url = urlOf[r.name] || '?';
-        const bad2 = r.is_active === 1 && erring.includes(r);
-        lines.push(`      ${bad2 ? '⚠' : ' '} [${st}] p${r.priority} ${r.name}  ${url}  ${r.test_status || ''}`);
-      }
-      if (list.length > 8) lines.push(`      … 另 ${list.length - 8} 条`);
-    }
-    if (erring.length) {
-      warn(`网关有 ${erring.length} 条启用中的连接处于异常状态（可能拖慢每次调用）`);
+    const r = execSync(
+      `curl -s -o NUL -w %{http_code} --max-time ${Math.round(CONFIG.llm.timeoutMs / 1000)} ${CONFIG.llm.url}`,
+      { encoding: 'utf8', timeout: CONFIG.llm.timeoutMs + 5000 }
+    ).trim();
+    const ms = Date.now() - started;
+    // 无 key 时 401/403 属正常：能拿到 HTTP 码就说明链路活着
+    if (/^(200|401|403)$/.test(r)) {
+      ok(`LLM 通路可达（McGrox HTTP ${r}, ${ms}ms）`);
+      lines.push(`  ✓ LLM 通路 McGrox 可达  HTTP ${r}  ${ms}ms`);
     } else {
-      ok('网关连接池无异常项');
+      warn(`LLM 通路返回意外状态 HTTP ${r}（${ms}ms）`);
+      lines.push(`  ⚠ LLM 通路 HTTP ${r}  ${ms}ms`);
     }
   } catch (e) {
-    warn(`读取网关数据库失败：${String(e.message).slice(0, 80)}`);
-    lines.push(`  ⚠ 数据库读取失败: ${String(e.message).slice(0, 80)}`);
-  } finally {
-    if (db) safe(() => db.close());
+    const ms = Date.now() - started;
+    warn(`LLM 通路不可达：${String(e.message).slice(0, 60)}`);
+    lines.push(`  ✗ LLM 通路不可达  ${ms}ms`);
   }
   return lines.join('\n');
 }
@@ -495,8 +477,8 @@ function checkAutomations() {
   console.log('│ [1/8] 磁盘…');
   sections.push({ title: '磁盘', body: checkDisk() });
 
-  console.log('│ [2/8] OmniRoute 网关…');
-  sections.push({ title: 'OmniRoute 网关（Codex + Multica 生命线）', body: checkGateway() });
+  console.log('│ [2/8] LLM 通路 + OmniRoute 残留…');
+  sections.push({ title: 'LLM 通路（McGrox）+ OmniRoute 残留哨兵', body: checkLLM() });
 
   console.log('│ [3/8] Git 仓库…');
   sections.push({ title: 'Git 仓库', body: checkRepos() });

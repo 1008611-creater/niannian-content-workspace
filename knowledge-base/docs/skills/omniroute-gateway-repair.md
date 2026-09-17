@@ -1,6 +1,14 @@
+> **⚠️ 2026-09-17：OmniRoute 已整体删除。**
+> 本文件是**历史快照**，保留仅用于理解旧记录。
+> `.omniroute` 目录、npm 包、命令入口、开机启动项、看门狗、视觉桥全部已清除，
+> **文中所有命令（`omniroute serve`、`or_*.cjs`、`curl 127.0.0.1:20128`）一律作废。**
+> 当前 LLM 通路是**直连 McGrox**，排障见 `SOP/17-故障与运维一册.md` 第二节。
+
 # 技能：omniroute-gateway-repair
 
-> 源：C:/Users/lsb/.workbuddy/skills/omniroute-gateway-repair/SKILL.md
+> 源：`C:/Users/lsb/.workbuddy/skills/omniroute-gateway-repair/SKILL.md`
+> **该目录已于 2026-09-17 移出**，现存放于
+> `E:\codex\_quarantine\Claw-20260917-omniroute\skills\omniroute-gateway-repair\SKILL.md`。
 
 
 # OmniRoute 网关排障与修复
