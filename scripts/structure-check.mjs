@@ -15,6 +15,7 @@ const REQUIRED_FILES = [
   { file: "AGENTS.md", why: "项目铁律与红线" },
   { file: "CONSTRAINTS.md", why: "工程约束" },
   { file: "README.md", why: "入口说明" },
+  { file: "CONTRIBUTING.md", why: "贡献与协作规范" },
   { file: ".gitattributes", why: "换行符归一化" },
   { file: "docs/INDEX.md", why: "上下文装载索引" },
   { file: "docs/product-spec.md", why: "产品定义" },
