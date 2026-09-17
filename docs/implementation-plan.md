@@ -60,8 +60,9 @@
 ### T6 CI 与协作模板（L2）
 
 - **产物**：`.github/workflows/ci.yml`、`.github/pull_request_template.md`、
-  `.github/ISSUE_TEMPLATE/`、`.github/dependabot.yml`
-- **验证**：YAML 语法有效；PR 模板含用户路径、范围、验证、安全四项
+  `.github/ISSUE_TEMPLATE/`（缺陷、需求、config）、`.github/dependabot.yml`
+- **验证**：YAML 语法有效；PR 模板含用户路径、范围、验证、安全四项；
+  Issue 模板强制填写真实证据与风险等级
 - **状态**：已完成
 
 ### T7 仓库边界（L3）
@@ -77,7 +78,33 @@
 - **输入**：T1 到 T7 全部通过
 - **内容**：`git init`、首次提交、创建 GitHub 仓库、推送
 - **验证**：仓库 URL 可打开；推送内容不含密钥
-- **状态**：待执行
+- **状态**：已完成
+- **结果**：仓库 https://github.com/1008611-creater/niannian-content-workspace（private）；
+  首次提交 `5084f1c`（319 个文件）；CI 运行 `35178403296` 结论 success（28 秒）
+
+### T9 索引一致性闸门（L2）
+
+- **输入**：`docs/INDEX.md` 里的路径会随文件改名而漂移，无人发现
+- **产物**：`scripts/index-check.mjs`，挂入 `npm run verify`
+- **验证**：索引指向不存在的文件时返回非 0；骨架文件漏登记时返回非 0
+- **状态**：已完成
+
+### T10 可复制工程模板（L2）
+
+- **输入**：参考思路建议抽出 `project-template/`，但静态模板会随时间过期
+- **产物**：`scripts/new-project.mjs` + `templates/project-doc-stubs/`
+- **内容**：从本仓库**活着的**骨架直接生成新项目，模板只有一处权威；
+  项目专属文档（规格/架构/验收/计划）生成明确的「待填写」空壳
+- **验证**：在临时目录生成新项目，其 `npm run verify` 三道闸门全绿
+- **状态**：已完成
+
+### T11 标准提示词库（L1）
+
+- **输入**：参考思路给出的六段提示词散落在文档里，无固定入口
+- **产物**：`docs/prompts/`（README + 六个提示词文件）
+- **内容**：新项目启动、需求规格、开发计划、实现、审查、完成前验证
+- **验证**：`docs/INDEX.md` 可索引到；每个提示词标注适用阶段与完成条件
+- **状态**：已完成
 
 ---
 

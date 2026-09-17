@@ -1,0 +1,55 @@
+name: 需求或改动
+description: 提出一个新需求、流程改动或文档修订
+title: "[需求] "
+labels:
+  - 需求
+body:
+  - type: markdown
+    attributes:
+      value: |
+        需求先写清楚「谁、要解决什么、不做什么」，再进入实现。
+        规格未确认前不写代码。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决什么问题
+      description: 描述真实痛点，不要直接跳到方案。
+    validations:
+      required: true
+
+  - type: textarea
+    id: who
+    attributes:
+      label: 谁受影响
+      description: 是用户本人、流水线、还是外部客户。
+    validations:
+      required: true
+
+  - type: textarea
+    id: notdoing
+    attributes:
+      label: 明确不做什么
+      description: 划边界比列功能更重要。
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 怎么算做完
+      description: 每条都要能被一个具体动作或文件验证。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: risk
+    attributes:
+      label: 风险等级
+      options:
+        - L0 文案 / 样式 / 纯文档
+        - L1 局部实现
+        - L2 架构或流程
+        - L3 凭据 / 付费 / 发布 / 不可逆
+    validations:
+      required: true

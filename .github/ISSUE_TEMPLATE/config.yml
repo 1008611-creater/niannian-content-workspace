@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 凭据或安全问题（走私密渠道）
+    url: https://github.com/1008611-creater/niannian-content-workspace/security/advisories/new
+    about: 不要在公开 Issue 里贴密钥、Token、Cookie 或后台账号。
+  - name: 工程规范与上下文装载
+    url: https://github.com/1008611-creater/niannian-content-workspace/blob/main/docs/INDEX.md
+    about: 开工前先看这里：每类任务该读哪些文档。

@@ -1,0 +1,61 @@
+name: 缺陷报告
+description: 报告一个可复现的问题（不要粘贴密钥或后台账号信息）
+title: "[缺陷] "
+labels:
+  - 缺陷
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先确认这不是「尚未验证」，而是「真的坏了」。
+        严禁在 Issue 里粘贴密钥、Token、Cookie、签名链接或后台账号信息。
+
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 现象
+      description: 你看到什么，期望看到什么。
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 能重复跑出同样结果的最小步骤。
+      placeholder: |
+        1. 打开 …
+        2. 执行 …
+        3. 看到 …
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 真实证据
+      description: 贴命令输出、文件路径、截图或后台数字。没有证据的结论不写。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: risk
+    attributes:
+      label: 风险等级
+      options:
+        - L0 文案 / 样式 / 纯文档
+        - L1 局部实现
+        - L2 架构或流程
+        - L3 凭据 / 付费 / 发布 / 不可逆
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我没有在这个 Issue 里写入任何真实凭据。
+          required: true
+        - label: 我没有把未验证的产出描述成已完成。
+          required: true
