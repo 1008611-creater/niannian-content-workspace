@@ -80,6 +80,7 @@
 |---|---|
 | 密钥零落盘 | `scripts/secret-scan.mjs` |
 | 结构完整 | `scripts/structure-check.mjs` |
+| 索引不漂移 | `scripts/index-check.mjs` |
 | 红线文档存在 | `scripts/structure-check.mjs` |
 | 统一质量门 | `npm run verify` |
 

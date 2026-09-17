@@ -15,6 +15,7 @@ const REQUIRED_FILES = [
   { file: "AGENTS.md", why: "项目铁律与红线" },
   { file: "CONSTRAINTS.md", why: "工程约束" },
   { file: "README.md", why: "入口说明" },
+  { file: ".gitattributes", why: "换行符归一化" },
   { file: "docs/INDEX.md", why: "上下文装载索引" },
   { file: "docs/product-spec.md", why: "产品定义" },
   { file: "docs/architecture.md", why: "架构边界" },
@@ -25,7 +26,12 @@ const REQUIRED_FILES = [
   { file: "docs/adr/README.md", why: "架构决策记录索引" },
   { file: ".github/pull_request_template.md", why: "PR 检查模板" },
   { file: ".github/workflows/ci.yml", why: "CI 质量门" },
+  { file: ".github/dependabot.yml", why: "依赖漏洞巡检" },
+  { file: ".github/ISSUE_TEMPLATE/bug_report.yml", why: "缺陷报告模板" },
+  { file: ".github/ISSUE_TEMPLATE/feature_request.yml", why: "需求模板" },
   { file: "scripts/secret-scan.mjs", why: "密钥扫描闸门" },
+  { file: "scripts/index-check.mjs", why: "索引一致性闸门" },
+  { file: "scripts/new-project.mjs", why: "新项目骨架生成器" },
   { file: "scripts/verify.mjs", why: "总质量门" },
 ];
 

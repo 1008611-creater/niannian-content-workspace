@@ -12,7 +12,8 @@
     "verify": "node scripts/verify.mjs",
     "test": "node scripts/verify.mjs",
     "secret-scan": "node scripts/secret-scan.mjs",
-    "structure-check": "node scripts/structure-check.mjs"
+    "structure-check": "node scripts/structure-check.mjs",
+    "index-check": "node scripts/index-check.mjs"
   },
   "dependencies": {
     "ssh2": "^1.17.0"

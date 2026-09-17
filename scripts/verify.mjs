@@ -13,6 +13,7 @@ import { spawnSync } from "node:child_process";
 const GATES = [
   { label: "密钥扫描（S-010）", script: "scripts/secret-scan.mjs" },
   { label: "工程骨架完整性（S-011）", script: "scripts/structure-check.mjs" },
+  { label: "索引一致性（S-013）", script: "scripts/index-check.mjs" },
 ];
 
 let passed = 0;

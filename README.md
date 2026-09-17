@@ -59,4 +59,31 @@
 
 完整版见 [00_项目控制台/红线与授权规则.md](00_项目控制台/红线与授权规则.md)。
 
+## 开发规范（工程骨架）
+
+本项目不只是"规则集合"，已经是一套**可执行的开发流程**。开工前先读：
+
+| 想知道 | 看这个 |
+|---|---|
+| 项目铁律与红线 | [AGENTS.md](AGENTS.md) |
+| 工程约束（安全/数据/架构/性能） | [CONSTRAINTS.md](CONSTRAINTS.md) |
+| 每类任务该读哪些文档 | [docs/INDEX.md](docs/INDEX.md) |
+| 开发流程的九个阶段 | [docs/lifecycle.md](docs/lifecycle.md) |
+| 改动风险怎么分级 | [docs/risk-levels.md](docs/risk-levels.md) |
+| 这版要做到什么算完成 | [docs/acceptance.md](docs/acceptance.md) |
+| 当前任务计划 | [docs/implementation-plan.md](docs/implementation-plan.md) |
+| 标准提示词（启动/规格/计划/实现/审查/验证） | [docs/prompts/](docs/prompts/README.md) |
+
+**统一质量门**（本地与 CI 同一条命令）：
+
+```bash
+npm run verify
+```
+
+三道闸门：密钥扫描（S-010）→ 骨架完整性（S-011）→ 索引一致性（S-013）。
+任何改动在宣布完成前必须全绿，且要贴出真实输出。
+
+**开新项目**：`node scripts/new-project.mjs <目标目录> "<项目名>"`
+—— 从本仓库活着的骨架直接生成，规范只有一处权威。
+
 _最后整理：2026-09-16_

@@ -24,6 +24,8 @@ AGENTS.md
 |---|---|---|
 | 改规则 / 红线 | `AGENTS.md`、`00_项目控制台\红线与授权规则.md` | `docs/adr/` |
 | 改工程流程 | `docs/lifecycle.md`、`docs/risk-levels.md`、`CONSTRAINTS.md` | `.github/pull_request_template.md` |
+| 开一个新项目 | `scripts/new-project.mjs`、`docs/lifecycle.md` | `AGENTS.md`、`CONSTRAINTS.md` |
+| 需要标准提示词 | `docs/prompts/` | `docs/lifecycle.md` |
 | 改架构 | `docs/architecture.md`、`CONSTRAINTS.md` | `docs/adr/` |
 | 做出图 / MJ 相关 | `02_MJ自动化\README.md`、`02_MJ自动化\能力文档\` | `docs/acceptance.md` |
 | 做 Multica 相关 | `03_Multica\Multica上手包.md`、`03_Multica\README.md` | `SOP\24-多智能体生产体系落地计划.md` |
@@ -54,11 +56,17 @@ AGENTS.md
 |---|---|
 | `AGENTS.md` | 项目铁律、红线、授权规则、具名契约 |
 | `CONSTRAINTS.md` | 可执行约束（安全/数据/架构/性能/测试） |
+| `.gitattributes` | 统一换行符为 LF，避免"全文件变更"的假 diff |
 | `.github/workflows/ci.yml` | CI 质量门（推送与 PR 必过） |
 | `.github/pull_request_template.md` | PR 检查清单 |
+| `.github/dependabot.yml` | 依赖与 Actions 每周漏洞巡检 |
+| `.github/ISSUE_TEMPLATE/` | 缺陷与需求模板（强制写证据与风险等级） |
 | `scripts/verify.mjs` | 总质量门，本地与 CI 同一条命令 |
 | `scripts/secret-scan.mjs` | 密钥扫描（S-010） |
 | `scripts/structure-check.mjs` | 骨架完整性（S-011） |
+| `scripts/index-check.mjs` | 索引一致性（S-013） |
+| `scripts/new-project.mjs` | 把本骨架复制成一个新项目（模板不存第二份，避免过期） |
+| `docs/prompts/` | 固定提示词库（启动/规格/计划/实现/审查/完成前验证） |
 
 ### 项目控制台
 
