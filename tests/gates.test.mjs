@@ -173,9 +173,72 @@ test("生成器：产出的新项目必须能通过自己的质量门", () => {
       verify.stdout +
       verify.stderr
   );
-  assert.match(verify.stdout, /全部通过：5\/5 道闸门/);
+  assert.match(verify.stdout, /全部通过：7\/7 道闸门/);
 });
 
+
+/* ------------------------------------------------------------ 编码完整性 */
+
+test("编码检查：混入 CRLF 必须失败", () => {
+  const dir = fixture();
+  fs.mkdirSync(path.join(dir, "docs"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "docs", "bad.md"), Buffer.from("# 标题\r\n正文\r\n", "utf8"));
+  const r = run("scripts/encoding-check.mjs", dir);
+  assert.equal(r.status, 1, "骨架范围内混入 CRLF 却没有报错");
+  assert.match(r.stderr, /LF 换行/);
+});
+
+test("编码检查：出现 U+FFFD 必须失败且不猜测原文", () => {
+  const dir = fixture();
+  write(dir, "docs/broken.md", "模型名：\uFFFD\uFFFD\uFFFD\n");
+  const r = run("scripts/encoding-check.mjs", dir);
+  assert.equal(r.status, 1, "内容已损坏却没有报错");
+  assert.match(r.stderr, /U\+FFFD/);
+});
+
+test("编码检查：本仓库必须通过", () => {
+  const r = run("scripts/encoding-check.mjs", REPO);
+  assert.equal(r.status, 0, r.stderr);
+});
+
+/* -------------------------------------------------------- 文档数字不漂移 */
+
+function fakeVerifyGates(n) {
+  const rows = [];
+  for (let i = 1; i <= n; i++) rows.push("  { label: \"闸门 " + i + "（S-0" + i + "）\", script: \"scripts/gate" + i + ".mjs\" },");
+  return "const GATES = [\n" + rows.join("\n") + "\n];\n";
+}
+
+test("文档数字：闸门数量写错必须失败", () => {
+  const dir = fixture();
+  write(dir, "scripts/verify.mjs", fakeVerifyGates(3));
+  write(dir, "docs/acceptance.md", "| A7 | 质量门 | `npm run verify` | 已通过（5/5 道闸门） |\n");
+  const r = run("scripts/doc-sync-check.mjs", dir);
+  assert.equal(r.status, 1, "文档写着 5 道闸门而实际 3 道，却没有报错");
+  assert.match(r.stderr, /实际注册了 3 道/);
+});
+
+test("文档数字：会变的数字没标「记录时」必须失败", () => {
+  const dir = fixture();
+  write(dir, "scripts/verify.mjs", fakeVerifyGates(3));
+  write(dir, "docs/acceptance.md", "| A1 | 纳入 Git | `git log` | 已通过（12 次提交） |\n");
+  const r = run("scripts/doc-sync-check.mjs", dir);
+  assert.equal(r.status, 1, "易漂移数字没有标「记录时」，却没有报错");
+  assert.match(r.stderr, /记录时/);
+});
+
+test("文档数字：标注「记录时」后必须通过", () => {
+  const dir = fixture();
+  write(dir, "scripts/verify.mjs", fakeVerifyGates(3));
+  write(dir, "docs/acceptance.md", "| A1 | 纳入 Git | `git log` | 已通过（记录时：12 次提交） |\n");
+  const r = run("scripts/doc-sync-check.mjs", dir);
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test("文档数字：本仓库必须通过", () => {
+  const r = run("scripts/doc-sync-check.mjs", REPO);
+  assert.equal(r.status, 0, r.stderr);
+});
 /* ------------------------------------------------------------ 磁盘凭据盘点 */
 
 test("磁盘盘点：发现残留也只报告、不阻断", () => {

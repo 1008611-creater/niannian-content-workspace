@@ -77,14 +77,15 @@ done
 ```
 两边同时挂 → **几乎必然是同一个根因**（Multica 内部调本机 codex CLI，共用一份配置）。
 
-### 诊断顺序
-1. **网关在不在**：`netstat -ano | grep ":20128" | grep -i listen`
-   - 没有 → 看故障 3
-2. **model 是不是裸名**：查 `~/.codex/config.toml` 的 `model =`
-   - 写成 `gpt-5.6-sol` → 会被解析成不存在的 provider `codex`
-   - 必须写成 `openai/gpt-5.6-terra` 这种带前缀的
-3. **连接池有没有死节点**：`node E:/WORKBUDDY/Claw/or_prov.cjs`
-4. **验通**：`node E:/WORKBUDDY/Claw/or_check.cjs`
+### 诊断顺序（2026-09-17 更新：LLM 已直连 McGrox，无网关）
+1. **上游通不通**：`curl -s -o NUL -w "%{http_code}" --max-time 15 https://mcgrox.top/v1/models`
+   - `401` / `403` = 链路活着（只是没带 key）；连不上才看故障 3
+2. **`~/.codex/config.toml` 里 model 与 provider 是否配套**：
+   - `model_provider` 指向的段必须有 `base_url` 与 `env_key`
+   - 上游若是 OpenAI 兼容端点，`base_url` 必须带 `/v1`
+3. **OmniRoute 有没有偷偷回来**：查 `~/.omniroute` 目录与端口 20128/20129/20140，
+   有残留说明旧聚合层被装回来了，先清掉
+4. **端到端实测**：见下方「端到端实测」，这是最终判据
 
 ### 一键自检（官方工具）
 ```bash
@@ -97,40 +98,35 @@ done
 cd E:/WORKBUDDY/Claw
 "C:/Users/lsb/AppData/Roaming/npm/codex.cmd" exec --sandbox read-only --skip-git-repo-check "只回复两个字：收到"
 ```
-输出会显示 `model: xxx / provider: omniroute`。Multica 走的是同一条路径，
+输出会显示 `model: xxx / provider: <当前 provider>`。Multica 走的是同一条路径，
 **这条通了 = Multica 也通了**，不用再单独验。
 
 ---
 
-## 故障 3：OmniRoute 网关没监听
+## 故障 3：LLM 调用不通
 
 ### 症状
-`netstat` 查不到 `:20128`，Codex / Multica 全挂。
+Codex / Multica 都调不动模型（超时、401、404 provider 不存在）。
 
-### 恢复
+### 恢复（直连 McGrox，无网关可重启）
 ```bash
-# 1. 找占用进程（若有）
-netstat -ano | grep ":20128" | grep -i listen
+# 1. 探活上游：401/403 也算链路活着
+curl -s -o /dev/null -w "%{http_code}\n" --max-time 15 https://mcgrox.top/v1/models
 
-# 2. 杀掉（Git Bash 必须加前缀，否则 /PID 变 //PID）
-MSYS_NO_PATHCONV=1 taskkill /PID <pid> /F
+# 2. 查配置：base_url 是否带 /v1、env_key 对应的环境变量是否已设
+#    ~/.codex/config.toml
 
-# 3. 重启（通常有看门狗自动拉起；没有就手动）
-omniroute serve --port 20128 --daemon
-```
-
-### 若反复挂
-检查有没有跑错入口：直接 `node dist/server-ws.mjs` 会**不加载 `.env`** → 默认占 3000 端口，
-且 `EADDRINUSE` 会让它起来就死。必须用官方 CLI `bin/omniroute.mjs serve`。
-
-### 连接池坏了
-```bash
+# 3. 端到端实测（最终判据）
 cd E:/WORKBUDDY/Claw
-node or_psd.cjs     # 看每条连接的真实上游 URL（坑：provider_nodes.base_url 无效）
-node or_final.cjs   # 多路径直连探测，判断渠道真假死活
-node or_optimize.cjs # 停用死节点 + 降级不可达节点
+"C:/Users/lsb/AppData/Roaming/npm/codex.cmd" exec --sandbox read-only --skip-git-repo-check "只回复两个字：收到"
 ```
-完整手册：`C:\Users\lsb\.workbuddy\skills\omniroute-gateway-repair\SKILL.md`
+
+### 注意
+- **不要再去找 20128 网关**。OmniRoute 已于 2026-09-17 整体删除，
+  凡让你 `omniroute serve`、跑 `or_*.cjs` 的步骤一律作废。
+- 若发现 `~/.omniroute` 目录或 20128/20129/20140 端口重新出现，
+  说明旧聚合层被装回来了，按红线处置并告知老大。
+- Key 只进环境变量，**绝不写进 config.toml、脚本或文档**。
 
 ---
 

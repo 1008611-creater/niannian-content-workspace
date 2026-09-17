@@ -49,6 +49,7 @@ AGENTS.md
 | `risk-levels.md` | L0–L3 变更风险分级 |
 | `credential-quarantine-log.md` | 凭据隔离记录（不含密钥内容） |
 | `runbook.md` | 运维手册（出事时照着做） |
+| `review-report.md` | 独立审查报告（本轮改动的审查结论） |
 | `adr/` | 架构决策记录 |
 
 ### 工程骨架（仓库根）
@@ -57,6 +58,7 @@ AGENTS.md
 |---|---|
 | `AGENTS.md` | 项目铁律、红线、授权规则、具名契约 |
 | `CONSTRAINTS.md` | 可执行约束（安全/数据/架构/性能/测试） |
+| `PROJECT_CONTEXT.md` | 工作区审计结论（技术栈、目录职责、凭据位置、缺口） |
 | `CONTRIBUTING.md` | 提交与 PR 操作流程 |
 | `.gitattributes` | 统一换行符为 LF，避免"全文件变更"的假 diff |
 | `.github/workflows/ci.yml` | CI 质量门（推送与 PR 必过） |
@@ -66,6 +68,8 @@ AGENTS.md
 | `scripts/verify.mjs` | 总质量门，本地与 CI 同一条命令 |
 | `scripts/secret-scan.mjs` | 密钥扫描（S-010） |
 | `scripts/structure-check.mjs` | 骨架完整性（S-011） |
+| `scripts/encoding-check.mjs` | 编码与换行符完整性（S-015） |
+| `scripts/doc-sync-check.mjs` | 文档数字不漂移（S-016） |
 | `scripts/index-check.mjs` | 索引一致性（S-013） |
 | `scripts/adr-check.mjs` | ADR 索引一致性（S-013） |
 | `scripts/gate-selftest.mjs` | 闸门自测（S-014） |

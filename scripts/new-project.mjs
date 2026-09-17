@@ -77,11 +77,19 @@ const SKELETON_FILES = [
   "scripts/verify.mjs",
   "scripts/secret-scan.mjs",
   "scripts/structure-check.mjs",
+  "scripts/encoding-check.mjs",
+  "scripts/doc-sync-check.mjs",
   "scripts/index-check.mjs",
   "scripts/adr-check.mjs",
   "scripts/gate-selftest.mjs",
   "scripts/disk-credential-audit.mjs",
   "scripts/new-project.mjs",
+  "templates/project-doc-stubs/product-spec.md",
+  "templates/project-doc-stubs/architecture.md",
+  "templates/project-doc-stubs/acceptance.md",
+  "templates/project-doc-stubs/implementation-plan.md",
+  "templates/project-doc-stubs/runbook.md",
+  "templates/project-doc-stubs/credential-quarantine-log.md",
   "tests/gates.test.mjs",
 ];
 
@@ -156,8 +164,9 @@ outputs.push({
     "```bash\n" +
     "npm run verify\n" +
     "```\n\n" +
-    "五道闸门：密钥扫描（S-010）→ 骨架完整性（S-011）→ 索引一致性（S-013）\n" +
-    "→ ADR 索引一致性（S-013）→ 闸门自测（S-014）。\n\n" +
+    "7 道闸门：密钥扫描（S-010）→ 工程骨架完整性（S-011）→ 编码与换行完整性（S-015）\n" +
+    "→ 索引一致性（S-013）→ ADR 索引一致性（S-013）→ 文档数字不漂移（S-016）\n" +
+    "→ 闸门自测（S-014）。\n\n" +
     "## 待改写清单\n\n" +
     "以下文件目前是上一项目的描述，**必须改写**，不要留着：\n\n" +
     "- [ ] `docs/INDEX.md` 的目录地图与权威数据源\n" +
@@ -299,8 +308,10 @@ outputs.push({
           test: "node --test tests/*.test.mjs",
           "secret-scan": "node scripts/secret-scan.mjs",
           "structure-check": "node scripts/structure-check.mjs",
+          "encoding-check": "node scripts/encoding-check.mjs",
           "index-check": "node scripts/index-check.mjs",
           "adr-check": "node scripts/adr-check.mjs",
+          "doc-sync-check": "node scripts/doc-sync-check.mjs",
           "disk-audit": "node scripts/disk-credential-audit.mjs",
         },
       },

@@ -62,19 +62,37 @@ for enc in ['utf-8','gbk','gb18030']:
 
 ---
 
-## 二、OmniRoute 网关（Codex + Multica 生命线）
+## 二、LLM 通路（直连 McGrox）
+
+**2026-09-17 变更**：OmniRoute 聚合网关（`127.0.0.1:20128`）已整体删除 ——
+`.omniroute` 目录、npm 包、命令入口、开机启动项全部清除。
+**LLM 一律直连 McGrox**（`https://mcgrox.top`），本机不再有任何聚合层。
 
 **核心事实**：Codex Desktop 与 Multica **共用 `~/.codex/config.toml`**
 （Multica 的 daemon 内部调本机 codex CLI）。一边挂通常是同一根因。
 
 | 组件 | 位置 |
 |---|---|
-| 监听 | `127.0.0.1:20128` |
-| 数据库 | `~/.omniroute/storage.sqlite` |
-| 视觉桥配置 | `~/.omniroute/.env` |
+| LLM 上游 | `https://mcgrox.top/v1`（Key 只进环境变量，不进仓库） |
 | 客户端配置 | `~/.codex/config.toml`（唯一） |
+| 残留哨兵 | 不该再出现 `~/.omniroute/` 与端口 20128 / 20129 / 20140 |
 
-### 五个必踩的坑
+### 排障
+
+```bash
+# 探活上游（401/403 也算链路活着，只是没带 key）
+curl -s -o /dev/null -w "%{http_code}\n" --max-time 15 https://mcgrox.top/v1/models
+
+# 端到端实测（比任何状态面板都确凿）
+"C:/Users/lsb/AppData/Roaming/npm/codex.cmd" exec --sandbox read-only --skip-git-repo-check "只回复两个字：收到"
+```
+
+每天 `daily_scan.cjs` 会自动做这两件事，并额外检查 OmniRoute 有没有偷偷回来。
+
+### 历史快照：五个必踩的坑（OmniRoute 专属，已作废）
+
+> 下面是聚合网关时代（2026-08-28 实测）的记录。**网关已删，命令全部作废。**
+> 保留只为看懂旧文档、旧脚本在说什么。
 
 **坑 1：model 写裸名 → 404**
 ```
@@ -108,7 +126,10 @@ model = "openai/gpt-5.6-terra" ✓
 - `finish_reason=stop` 且 tokens>0 → 真成功
 - `finish_reason=undefined` + `usage={}` → 没真生成内容
 
-### 本机油性事实（2026-08-28 实测）
+### 历史快照：本机油性事实（2026-08-28 实测，含已作废结论）
+
+> 下表是 **OmniRoute 时代** 的渠道/模型快照。网关已删，**表内 provider 前缀与节点配置不再适用**；
+> 只有「哪些上游可达 / 哪些 key 失效」这类上游事实仍有参考价值。以实时探测为准。
 
 | 项 | 结论 |
 |---|---|
@@ -121,19 +142,10 @@ model = "openai/gpt-5.6-terra" ✓
 | 官方没钱 | `api.deepseek.com`（402） |
 | 协议限制 | tokenrhythm / RJK66 **只支持 chat/completions，不支持 Responses API**，节点 `apiType` 必须设 `chat` |
 
-### 重启网关
-```bash
-PID=$(netstat -ano | grep ":20128" | grep -i listen | awk '{print $5}' | head -1)
-MSYS_NO_PATHCONV=1 taskkill /PID $PID /F
-# 有看门狗会自动拉起；若没有：
-omniroute serve --port 20128 --daemon
-```
-> `taskkill` 在 Git Bash 里必须加 `MSYS_NO_PATHCONV=1`，否则 `/PID` 被转成 `//PID` 报参数无效。
+### 历史快照：重启网关 / 排障脚本（已作废）
 
-### 排障脚本（`E:\WORKBUDDY\Claw\`）
-`or_prov.cjs` 查连接状态 · `or_psd.cjs` 查真实上游地址 · `or_final.cjs` 多路径直连探测
-`or_stable.cjs` 稳定性压测 · `or_optimize.cjs` 停用死节点 · `or_check.cjs` 一键验收
-完整手册：`C:\Users\lsb\.workbuddy\skills\omniroute-gateway-repair\SKILL.md`
+> 旧文档让你 `omniroute serve --port 20128 --daemon`、跑 `or_prov.cjs` / `or_check.cjs` 之类，
+> 这些**全部作废**：网关和脚本都已删除。现在只有一件事要做 —— 直连探活 McGrox（见本节开头）。
 
 ---
 
@@ -204,4 +216,4 @@ C:\Users\lsb\AppData\Local\Programs\Python\Python312\python.exe   （3.12.10，�
 | `.mjs` 引 better-sqlite3 报 `ERR_UNSUPPORTED_ESM_URL_SCHEME` | 改用 `.cjs` + `require()` |
 | Bash heredoc 里 `${...}` 报 Bad substitution | 用 Write 工具建文件，别用 heredoc |
 | 写含 Windows 反斜杠路径的文件 | **必须用 Write 工具**，bash 会把 `\` 转成 `/` |
-| 直接跑 `dist/server-ws.mjs` 会占 3000 端口 | 它不加载 `.env`；要用官方 CLI `bin/omniroute.mjs serve` |
+| ~~直接跑 `dist/server-ws.mjs` 会占 3000 端口~~ | **作废**：OmniRoute 已于 2026-09-17 整体删除 |

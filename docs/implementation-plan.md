@@ -95,7 +95,7 @@
 - **产物**：`scripts/new-project.mjs` + `templates/project-doc-stubs/`
 - **内容**：从本仓库**活着的**骨架直接生成新项目，模板只有一处权威；
   项目专属文档（规格/架构/验收/计划）生成明确的「待填写」空壳
-- **验证**：在临时目录生成新项目，其 `npm run verify` 三道闸门全绿
+- **验证**：在临时目录生成新项目，其 `npm run verify` 全绿
 - **状态**：已完成
 
 ### T11 标准提示词库（L1）
@@ -110,7 +110,7 @@
 
 - **输入**：闸门全绿但无法证明「违规时会失败」，扫描器正则写错会静默失效
 - **产物**：`tests/gates.test.mjs`、`scripts/gate-selftest.mjs`
-- **内容**：每道闸门配反向用例；自测作为第五道闸门进入 `npm run verify`
+- **内容**：每道闸门配反向用例；自测作为最后一道闸门进入 `npm run verify`
 - **验证**：13 条用例全绿，含「植入明文密钥必须失败」「不回显完整密钥」
 - **决策记录**：`docs/adr/0005-gates-must-prove-they-fail.md`
 - **状态**：已完成
@@ -145,7 +145,45 @@
 - **产物**：`scripts/new-project.mjs`、`templates/project-doc-stubs/runbook.md`、
   `templates/project-doc-stubs/credential-quarantine-log.md`
 - **内容**：生成器同步产出新脚本与文档空壳；ADR 索引按实际生成内容产出，不照抄
-- **验证**：生成到临时目录后 `npm run verify` 五道闸门全绿；该检查已固化为自动化用例
+- **验证**：生成到临时目录后 `npm run verify` 全绿；该检查已固化为自动化用例
+- **状态**：已完成
+
+### T17 编码与换行符完整性闸门（L2）
+
+- **输入**：扫描发现 5 个文件存在真实编码损坏（含一个无法双击运行的 `.bat` 入口），
+  而当时没有任何闸门会因此失败——文件能打开、能提交，但内容是错的
+- **产物**：`scripts/encoding-check.mjs`
+- **内容**：全仓库检查无效 UTF-8 与 U+FFFD；自有工程范围再加 BOM 与 CRLF 规则；
+  `--fix` 只修「不丢信息」的问题（BOM、CRLF），已丢失内容只报告不猜测
+- **验证**：5 处损坏修复后闸门全绿；反向用例证明 CRLF 与 U+FFFD 都会让它失败
+- **状态**：已完成
+
+### T18 文档数字不漂移闸门（L2）
+
+- **输入**：闸门从 3 道扩到 5 道后，四处文档仍写「三道闸门」，验收清单还写着旧的提交数与文件数
+- **产物**：`scripts/doc-sync-check.mjs`
+- **内容**：闸门数量的唯一真实来源是 `scripts/verify.mjs` 的 `GATES` 数组；
+  会随时间变化的数字（提交数、扫描文件数、CI 运行数）必须标注「记录时」
+- **验证**：反向用例证明「写错闸门数」与「易漂移数字未标注」都会失败
+- **状态**：已完成
+
+### T19 生成器与骨架同步（L2）
+
+- **输入**：T17/T18 新增闸门后，生成器产出的新项目引用不存在的脚本，过不了自己的质量门
+- **产物**：`scripts/new-project.mjs`、`scripts/structure-check.mjs`、`scripts/index-check.mjs`、
+  `templates/project-doc-stubs/runbook.md`、`tests/gates.test.mjs`
+- **内容**：新脚本进入生成器清单与 `package.json`；骨架清单与索引登记同步；
+  模板运维手册补上两道新闸门的失败处理；生成器自检用例保留
+- **验证**：生成到临时目录后 `npm run verify` 全绿（该检查已固化为自动化用例）
+- **状态**：已完成
+
+### T20 审计与审查产出（L1）
+
+- **输入**：`docs/prompts/01` 要求的 `PROJECT_CONTEXT.md` 从未产出；审查报告缺失
+- **产物**：`PROJECT_CONTEXT.md`、`docs/review-report.md`、`docs/adr/0007`
+- **内容**：记录技术栈、目录职责、现有测试、凭据位置、质量门缺口；
+  按 `docs/prompts/05` 的顺序给出独立审查结论
+- **验证**：两份文件被 `docs/INDEX.md` 索引，`npm run verify` 全绿
 - **状态**：已完成
 
 ---

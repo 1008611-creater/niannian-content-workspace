@@ -25,6 +25,22 @@
 
 `root-credentials\`、`stale-codex-home\` 等子目录下的文件，均为历史遗留，不属于当前生产链路。
 
+### 3. 2026-09-17 追加：OmniRoute 残留
+
+OmniRoute 聚合网关整体删除（见 `docs/adr/0006-llm-direct-to-mcgrox.md`），
+残留文件按「归档不删除」的底线**移出**而非抹掉：
+
+隔离位置：`E:\codex\_quarantine\Claw-20260917-omniroute\`
+
+| 原位置 | 现位置 | 影响评估 |
+|---|---|---|
+| `C:\Users\lsb\.workbuddy\skills\omniroute-gateway-repair\` | `skills\` | 用户级 skill，网关已删故失效；保留作历史参考 |
+| `C:\Users\lsb\.workbuddy\skills\omniroute-vision-bridge-repair\` | `skills\` | 同上 |
+| `99_归档_临时\01_omniroute与模型排查\`（27 个文件） | `99_归档_临时\` | 含 1 个密钥文件；本目录被 `.gitignore` 排除，从未进入 Git |
+
+移动后已核对：`.workbuddy\skills\` 下无 OmniRoute 残留；工作区 `99_归档_临时\` 下
+该子目录已不存在。密钥仍以明文躺在隔离区，**未做销毁**，需要彻底清除时另行确认。
+
 ---
 
 ## 二、源码层：改为环境变量读取
@@ -51,10 +67,11 @@
 | `outputs\` 根 | 2 | `login.json`（JWT）、`setup_codex_switcher.py` | 待清理 |
 | `SOP\multica-workspaces\ans-cf898fb70927\` | 5 | 五个 task 的 `codex-home\config.toml` 访问令牌 | 待清理 |
 | `.workbuddy\memory\2026-09-11.md` | 1 | 模型密钥 | 待清理 |
-| `99_归档_临时\01_omniroute与模型排查\or_apply_five.cjs` | 1 | 模型密钥 | 待清理 |
+| ~~`99_归档_临时\01_omniroute与模型排查\or_apply_five.cjs`~~ | 1 | 模型密钥 | **已移出**（2026-09-17）→ 见第四节 |
 | `99_归档_临时\03_浏览器与网络探针\` 下扩展包 | 1 | 第三方浏览器扩展的打包文件，**疑似误报** | 待复核 |
 
-合计 37 个文件。这份清单由 `scripts/disk-credential-audit.mjs` 生成，可随时复跑核对：
+合计 37 个文件（其中 1 个已于 2026-09-17 移出，见第四节）。这份清单由
+`scripts/disk-credential-audit.mjs` 生成，可随时复跑核对：
 
 ```bash
 npm run disk-audit

@@ -14,12 +14,14 @@
 
 ## 文件说明
 
-- `启动画布Agent.bat` — 双击入口
-- `启动画布Agent.ps1` — 实际逻辑
+- `启动画布Agent.bat` — 双击入口（纯 ASCII 包装）
+- `start-canvas-agent.ps1` — 实际逻辑：启动 Agent 并自动打开画布、带上连接参数
+- `start-agent.cmd` / `start-agent.ps1` — 只启动服务、不开画布（给自动化用）
 - `canvas-api.mjs` — 我用的直连工具，你不用管
 - `mcp-server/` — Agent 本体副本（含 dist 与依赖链接）
 
 ## 为什么要用这个副本
+
 
 你系统里原本的启动方式是 `npx -y @basketikun/canvas-agent mcp`。
 npx 在当前网络环境下会报 `ENOTCACHED`（离线缓存模式且无缓存），导致 Agent 从来没能启动成功——
