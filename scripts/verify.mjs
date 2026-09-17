@@ -14,6 +14,8 @@ const GATES = [
   { label: "密钥扫描（S-010）", script: "scripts/secret-scan.mjs" },
   { label: "工程骨架完整性（S-011）", script: "scripts/structure-check.mjs" },
   { label: "索引一致性（S-013）", script: "scripts/index-check.mjs" },
+  { label: "ADR 索引一致性（S-013）", script: "scripts/adr-check.mjs" },
+  { label: "闸门自测（S-014）", script: "scripts/gate-selftest.mjs" },
 ];
 
 let passed = 0;

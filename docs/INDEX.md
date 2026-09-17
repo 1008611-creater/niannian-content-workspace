@@ -48,6 +48,7 @@ AGENTS.md
 | `lifecycle.md` | 九阶段开发状态机 |
 | `risk-levels.md` | L0–L3 变更风险分级 |
 | `credential-quarantine-log.md` | 凭据隔离记录（不含密钥内容） |
+| `runbook.md` | 运维手册（出事时照着做） |
 | `adr/` | 架构决策记录 |
 
 ### 工程骨架（仓库根）
@@ -66,7 +67,11 @@ AGENTS.md
 | `scripts/secret-scan.mjs` | 密钥扫描（S-010） |
 | `scripts/structure-check.mjs` | 骨架完整性（S-011） |
 | `scripts/index-check.mjs` | 索引一致性（S-013） |
+| `scripts/adr-check.mjs` | ADR 索引一致性（S-013） |
+| `scripts/gate-selftest.mjs` | 闸门自测（S-014） |
+| `scripts/disk-credential-audit.mjs` | 磁盘残留凭据盘点（只统计，不回显） |
 | `scripts/new-project.mjs` | 把本骨架复制成一个新项目（模板不存第二份，避免过期） |
+| `tests/gates.test.mjs` | 闸门反向用例，证明闸门会失败 |
 | `docs/prompts/` | 固定提示词库（启动/规格/计划/实现/审查/完成前验证） |
 
 ### 项目控制台

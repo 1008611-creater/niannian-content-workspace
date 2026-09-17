@@ -17,7 +17,7 @@ import path from "node:path";
 const ROOT = process.cwd();
 const INDEX_FILE = path.join(ROOT, "docs", "INDEX.md");
 
-const SKELETON_PREFIXES = ["docs/", "scripts/", ".github/"];
+const SKELETON_PREFIXES = ["docs/", "scripts/", "tests/", ".github/"];
 const SKELETON_ROOT_FILES = new Set([
   "AGENTS.md",
   "CONSTRAINTS.md",
@@ -65,11 +65,16 @@ const SHOULD_BE_INDEXED = [
   "docs/acceptance.md",
   "docs/implementation-plan.md",
   "docs/credential-quarantine-log.md",
+  "docs/runbook.md",
   "scripts/verify.mjs",
   "scripts/secret-scan.mjs",
   "scripts/structure-check.mjs",
   "scripts/index-check.mjs",
+  "scripts/adr-check.mjs",
+  "scripts/gate-selftest.mjs",
+  "scripts/disk-credential-audit.mjs",
   "scripts/new-project.mjs",
+  "tests/gates.test.mjs",
   ".github/workflows/ci.yml",
   ".github/pull_request_template.md",
   ".github/dependabot.yml",

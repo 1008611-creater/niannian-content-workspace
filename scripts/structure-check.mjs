@@ -32,8 +32,13 @@ const REQUIRED_FILES = [
   { file: ".github/ISSUE_TEMPLATE/feature_request.yml", why: "需求模板" },
   { file: "scripts/secret-scan.mjs", why: "密钥扫描闸门" },
   { file: "scripts/index-check.mjs", why: "索引一致性闸门" },
+  { file: "scripts/adr-check.mjs", why: "ADR 索引一致性闸门" },
+  { file: "scripts/gate-selftest.mjs", why: "闸门自测闸门" },
+  { file: "scripts/disk-credential-audit.mjs", why: "磁盘凭据盘点" },
   { file: "scripts/new-project.mjs", why: "新项目骨架生成器" },
   { file: "scripts/verify.mjs", why: "总质量门" },
+  { file: "tests/gates.test.mjs", why: "闸门反向用例" },
+  { file: "docs/runbook.md", why: "运维手册" },
 ];
 
 /** 必需目录。 */

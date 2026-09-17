@@ -12,18 +12,23 @@
 
 | # | 验收项 | 验证方式 | 状态 |
 |---|---|---|---|
-| A1 | 工作区纳入 Git 版本管理 | `git log --oneline` 有提交 | 待验收 |
-| A2 | 铁律文件存在且被引用 | `AGENTS.md` 存在，README 指向它 | 待验收 |
-| A3 | 跨项目约束独立成文 | `CONSTRAINTS.md` 存在 | 待验收 |
-| A4 | 四份核心文档齐全 | `docs/` 下 product-spec / architecture / acceptance / implementation-plan | 待验收 |
-| A5 | 生命周期状态机成文 | `docs/lifecycle.md` 含九阶段与退出条件 | 待验收 |
-| A6 | 风险分级成文 | `docs/risk-levels.md` 含 L0 到 L3 | 待验收 |
-| A7 | 统一质量门可执行 | `npm run verify` 返回 0 | 待验收 |
-| A8 | 密钥扫描可执行且全绿 | `npm run secret-scan` 返回 0 | 待验收 |
-| A9 | CI 在推送与 PR 时跑质量门 | `.github/workflows/ci.yml` 存在且语法有效 | 待验收 |
-| A10 | PR 模板存在 | `.github/pull_request_template.md` 存在 | 待验收 |
-| A11 | 已推送 GitHub 且可访问 | 仓库 URL 可打开 | 待验收 |
-| A12 | 工作区无明文密钥 | `scripts/secret-scan.mjs` 全绿 | 待验收 |
+| A1 | 工作区纳入 Git 版本管理 | `git log --oneline` 有提交 | 已通过（5 次提交，`4693ee2` 为最新） |
+| A2 | 铁律文件存在且被引用 | `AGENTS.md` 存在，README 指向它 | 已通过 |
+| A3 | 跨项目约束独立成文 | `CONSTRAINTS.md` 存在 | 已通过 |
+| A4 | 四份核心文档齐全 | `docs/` 下 product-spec / architecture / acceptance / implementation-plan | 已通过 |
+| A5 | 生命周期状态机成文 | `docs/lifecycle.md` 含九阶段与退出条件 | 已通过 |
+| A6 | 风险分级成文 | `docs/risk-levels.md` 含 L0 到 L3 | 已通过 |
+| A7 | 统一质量门可执行 | `npm run verify` 返回 0 | 已通过（5/5 道闸门） |
+| A8 | 密钥扫描可执行且全绿 | `npm run secret-scan` 返回 0 | 已通过（扫描 361 个文本文件无命中） |
+| A9 | CI 在推送与 PR 时跑质量门 | `.github/workflows/ci.yml` 存在且语法有效 | 已通过（4 次运行 success） |
+| A10 | PR 模板存在 | `.github/pull_request_template.md` 存在 | 已通过 |
+| A11 | 已推送 GitHub 且可访问 | 仓库 URL 可打开 | 已通过（private） |
+| A12 | 工作区无明文密钥 | `scripts/secret-scan.mjs` 全绿 | 已通过 |
+| A13 | 闸门能自证失效 | `npm run verify` 含反向用例，植入密钥时返回非 0 | 已通过（13 条用例） |
+| A14 | ADR 索引不漂移 | `npm run adr-check` 返回 0 | 已通过（5 篇，无重复无缺登记） |
+| A15 | 磁盘残留凭据可盘点 | `npm run disk-audit` 输出四个区域的真实文件数 | 已通过（37 个文件，均从未进 Git） |
+| A16 | 新项目可复制本骨架 | 生成到临时目录后 `npm run verify` 五道闸门全绿 | 已通过（41 个文件） |
+| A17 | 运维手册可查 | `docs/runbook.md` 存在且被索引 | 已通过 |
 
 ---
 

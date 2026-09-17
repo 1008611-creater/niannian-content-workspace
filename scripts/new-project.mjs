@@ -61,7 +61,6 @@ const SKELETON_FILES = [
   "docs/INDEX.md",
   "docs/lifecycle.md",
   "docs/risk-levels.md",
-  "docs/adr/README.md",
   "docs/prompts/README.md",
   "docs/prompts/01-新项目启动.md",
   "docs/prompts/02-需求规格.md",
@@ -79,7 +78,11 @@ const SKELETON_FILES = [
   "scripts/secret-scan.mjs",
   "scripts/structure-check.mjs",
   "scripts/index-check.mjs",
+  "scripts/adr-check.mjs",
+  "scripts/gate-selftest.mjs",
+  "scripts/disk-credential-audit.mjs",
   "scripts/new-project.mjs",
+  "tests/gates.test.mjs",
 ];
 
 const SUBSTITUTIONS = [
@@ -120,6 +123,8 @@ const DOC_STUBS = [
   ["architecture.md", "docs/architecture.md"],
   ["acceptance.md", "docs/acceptance.md"],
   ["implementation-plan.md", "docs/implementation-plan.md"],
+  ["runbook.md", "docs/runbook.md"],
+  ["credential-quarantine-log.md", "docs/credential-quarantine-log.md"],
 ];
 
 for (const [stub, dest] of DOC_STUBS) {
@@ -151,7 +156,8 @@ outputs.push({
     "```bash\n" +
     "npm run verify\n" +
     "```\n\n" +
-    "三道闸门：密钥扫描（S-010）→ 骨架完整性（S-011）→ 索引一致性（S-013）。\n\n" +
+    "五道闸门：密钥扫描（S-010）→ 骨架完整性（S-011）→ 索引一致性（S-013）\n" +
+    "→ ADR 索引一致性（S-013）→ 闸门自测（S-014）。\n\n" +
     "## 待改写清单\n\n" +
     "以下文件目前是上一项目的描述，**必须改写**，不要留着：\n\n" +
     "- [ ] `docs/INDEX.md` 的目录地图与权威数据源\n" +
@@ -228,6 +234,51 @@ outputs.push({
     "出现比环境变量更安全且同样可移植的凭据管理方式。\n",
 });
 
+/**
+ * 新项目的 ADR 索引必须与它**实际生成**的 ADR 文件一致。
+ * 照抄本仓库的索引表会让新项目过不了自己的 adr-check 闸门——
+ * 这正是闸门起作用的表现：生成器不能靠"看起来像"蒙过去。
+ */
+outputs.push({
+  rel: "docs/adr/README.md",
+  content:
+    "# 架构决策记录（ADR）索引\n\n" +
+    "每篇 ADR 记录一个**不可轻易推翻**的决定：当时面对什么约束、选了什么、放弃了什么、什么情况下需要重新评估。\n\n" +
+    "## 什么时候必须写 ADR\n\n" +
+    "- 改变了目录职责或依赖方向\n" +
+    "- 引入或移除一项外部依赖、服务、付费渠道\n" +
+    "- 改变了凭据、数据或发布相关的边界\n" +
+    "- 任何\"以后有人会问为什么这么做\"的决定\n\n" +
+    "## 什么时候不需要\n\n" +
+    "- 修 bug、改文案、调参数\n" +
+    "- 能被现有约束直接推导出来的实现细节\n\n" +
+    "## 编号规则\n\n" +
+    "`NNNN-短横线标题.md`，四位数字递增，不复用、不删除。决定被推翻时，新写一篇并在旧篇顶部标注\"已被 NNNN 取代\"。\n\n" +
+    "索引表与文件必须一一对应，由 `scripts/adr-check.mjs` 自动校验（S-013）。\n\n" +
+    "## 现有记录\n\n" +
+    "| 编号 | 标题 | 状态 |\n" +
+    "|---|---|---|\n" +
+    "| 0001 | 采用可复制的工程骨架 | 生效 |\n" +
+    "| 0002 | 凭据不进工作区 | 生效 |\n\n" +
+    "## 模板\n\n" +
+    "```markdown\n" +
+    "# NNNN. 标题\n\n" +
+    "- 状态：提议 / 生效 / 已被 NNNN 取代\n" +
+    "- 日期：YYYY-MM-DD\n" +
+    "- 风险等级：L0–L3\n\n" +
+    "## 背景\n" +
+    "面临什么约束，为什么现在要决定。\n\n" +
+    "## 决定\n" +
+    "一句话说清选了什么。\n\n" +
+    "## 理由\n" +
+    "为什么是这个而不是别的。\n\n" +
+    "## 代价与放弃的选项\n" +
+    "明确的坏处，以及被否掉的替代方案。\n\n" +
+    "## 重新评估的触发条件\n" +
+    "出现什么情况时这篇要重写。\n" +
+    "```\n",
+});
+
 /** 新项目的 package.json 独立生成，不继承本仓库的业务依赖。 */
 outputs.push({
   rel: "package.json",
@@ -245,10 +296,12 @@ outputs.push({
         engines: { node: ">=24" },
         scripts: {
           verify: "node scripts/verify.mjs",
-          test: "node scripts/verify.mjs",
+          test: "node --test tests/*.test.mjs",
           "secret-scan": "node scripts/secret-scan.mjs",
           "structure-check": "node scripts/structure-check.mjs",
           "index-check": "node scripts/index-check.mjs",
+          "adr-check": "node scripts/adr-check.mjs",
+          "disk-audit": "node scripts/disk-credential-audit.mjs",
         },
       },
       null,
