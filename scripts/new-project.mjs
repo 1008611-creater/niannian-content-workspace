@@ -56,6 +56,7 @@ if (fs.existsSync(TARGET)) {
 const SKELETON_FILES = [
   "AGENTS.md",
   "CONSTRAINTS.md",
+  "CONTRIBUTING.md",
   ".gitattributes",
   "docs/INDEX.md",
   "docs/lifecycle.md",

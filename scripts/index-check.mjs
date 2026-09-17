@@ -23,6 +23,7 @@ const SKELETON_ROOT_FILES = new Set([
   "CONSTRAINTS.md",
   ".gitattributes",
   "README.md",
+  "CONTRIBUTING.md",
   "package.json",
 ]);
 

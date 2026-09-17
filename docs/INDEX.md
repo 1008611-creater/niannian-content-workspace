@@ -56,6 +56,7 @@ AGENTS.md
 |---|---|
 | `AGENTS.md` | 项目铁律、红线、授权规则、具名契约 |
 | `CONSTRAINTS.md` | 可执行约束（安全/数据/架构/性能/测试） |
+| `CONTRIBUTING.md` | 提交与 PR 操作流程 |
 | `.gitattributes` | 统一换行符为 LF，避免"全文件变更"的假 diff |
 | `.github/workflows/ci.yml` | CI 质量门（推送与 PR 必过） |
 | `.github/pull_request_template.md` | PR 检查清单 |
