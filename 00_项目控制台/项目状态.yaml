@@ -1,5 +1,7 @@
+# 念念内容生产 · 当前状态（机器可读，唯一权威）
+# 铁律：状态只在这里更新，其他文档不重复写状态，只写"看哪份文件"。
 project: 念念内容生产
-updated: 2026-09-16
+updated: 2026-09-21
 purpose: 抖音短内容冷启动 -> 天宫漫剧IP -> AI内容生产服务
 workspace: E:\WORKBUDDY\Claw
 command_console: E:\codex\multica\projects\天宫漫剧   # 项目身份用不可变 project_id，禁止用线程标题判定
@@ -11,85 +13,162 @@ first_stage:
   success: 稳定日更并获得真实后台数据
   user_action: 最终审美、付费确认、本人发布
 
+# ---------------------------------------------------------------------------
+# 本机服务实况（2026-09-21 实测，非推断）
+# ---------------------------------------------------------------------------
 services:
   mj_bridge:
     url: http://127.0.0.1:8765
     status: running
     bridge: "2026-09-14.5"
-    checked: 2026-09-16
+    checked: 2026-09-21
+    evidence: /health 返回 ok:true；python 进程 29852 监听 8765（2026-09-21 12:43:17 启动）
     selfheal: fixed_20260916
-    note: 掉线自愈的第二个根因（启动脚本文件头两个重复 BOM）已修，看护日志已出现 RECOVERED
+    note: 掉线自愈的两个根因已修；看护 5 分钟一轮，桥健康时保持安静是设计行为，不是卡死
   mj_watchdog:
     status: running
     interval_sec: 300
     autostart: installed
+    checked: 2026-09-21
+    evidence: powershell 进程 27148 跑 watchdog_loop.ps1；启动文件夹存在 MJ-Bridge-Autostart.vbs
     log: E:\codex\multica\mj-automation\run\logs\watchdog.log
-    note: 桥健康时保持安静，这是设计行为，不是卡死
   canvas_agent:
     url: http://127.0.0.1:17371
-    status: running
-    protocol: 6
-    canvas_connected: false
-    note: Agent 在跑但画布网页侧未连上（clients=0）；需用户在网页 Agent 面板点一次连接
+    status: not_running
+    checked: 2026-09-21
+    evidence: 17371 端口无监听、Test-NetConnection 为 False；agent.out.log 最后写入 2026-09-16 21:56
+    previous: 2026-09-16 记录为 running —— 本次实测已停，已按实测更新
+    note: 恢复方式=双击 画布Agent\启动画布Agent.bat，再在网页 Agent 面板点一次连接
   multica_daemon:
     status: not_running
-    note: 守护进程已停；阶段 0 未开始
+    checked: 2026-09-21
+    evidence: daemon.pid 记录 PID 70684，该进程不存在；node 进程中无 multica；daemon.log 最后一条 2026-09-21 12:41
+    note: 守护进程未运行，Autopilot 排期尚未开始
   proxy:
     url: 127.0.0.1:7897
     status: online
-    checked: 2026-09-16
+    checked: 2026-09-21
+    note: MJ 与 Multica 的联网前置；任务集体卡住时第一件事查这条
 
+# ---------------------------------------------------------------------------
+# 画布
+# ---------------------------------------------------------------------------
 canvas:
   site: https://hb.cauai.fun
   knowledge_base: https://hb.cauai.fun/kb/
   agent_dir: 画布Agent
   agent_config: C:\Users\lsb\.infinite-canvas\canvas-agent.json
   import_package: 01_画布与验收\画布导入包\天宫漫剧-第一批验收13张-画布导入-20260914.zip
+  checked: 2026-09-21
+  note: 用户浏览器当前停在 https://hb.cauai.fun/canvas；画布上已完成的成果尚未导出成本地文件（见待确认清单第 3 条）
 
+# ---------------------------------------------------------------------------
+# 天宫漫剧验收（权威状态在项目控制台，这里只做索引与指针）
+# ---------------------------------------------------------------------------
 tiangong_acceptance:
   project_dir: E:\codex\multica\projects\天宫漫剧
+  project_id: tiangong-rebuild-v1
+  project_state: E:\codex\multica\projects\天宫漫剧\project_state.yaml
+  status: in_production
+  mj_images_done: true
   image_count: 13
   accepted: [M07, M08]
   accepted_other_channel: [M11, M12, M13, M14, M15, M16, M17]
   pending_user_review: [M01, M02, M03, M04, M05, M06, M09, M10]
-  status: ready_for_user_review
+  seedance_prompt_pack: 三集 18 段提示词已落盘（rendered\上集|中集|下集\prompts\seg01-06_30s.md）
+  next_gate: 用户看图拍板这 8 张 -> 回写 continuity_ledger -> 编译成片
+  acceptance_console: 01_画布与验收\验收台\（双击 0_打开验收台.cmd，13 张图 + 判定 + 保存结果）
 
+# ---------------------------------------------------------------------------
+# MJ 出图能力
+# ---------------------------------------------------------------------------
 mj:
   index: 02_MJ自动化
   capability_docs: 02_MJ自动化\能力文档
   status_doc: 02_MJ自动化\能力文档\06_MJ稳定产出-当前状态_20260916.md
   ledger_reconcile: 02_MJ自动化\能力文档\07_台账对账_20260916.md
   ledger: E:\codex\multica\mj-automation\receipts\mxai-tasks.jsonl
+  ledger_lines: 18
   status: chain_verified_except_paid_e2e
   verified_free: [health, lint, env, netstat, autostart, aspect_gate, content_verify, receipt_ledger, page_probe]
   probe_20260916: 卡片20张 / 积分3193 / 9:16已选中 / 登录态有效（免费，未出图）
+  last_real_paid_run: 2026-09-13（M03 重出 v2，台账 status=queued，产物已落 output\）
   blockers:
-    - 付费出图端到端未验证（需报数量/用途/成本并取得当次确认）
+    - 付费出图端到端未验证（需报数量/用途/成本并取得当次确认，约 6 积分）
   risks:
     - 提示词过长会被平台翻译环节判失败（实测2次，积分自动退回）；人物设定图模板最易触发
     - 免费自检尚不能提前扫出该类风险（lint-prompt 只覆盖全大写缩写与连字符词）
   not_blockers:
-    - 三条 queued 的图已出好且与验收图哈希一致，不要重跑
+    - 三条 queued 的图已出好且与验收图哈希一致，不要重跑（重跑会重复扣积分）
   cost_per_image_points: 6
 
+# ---------------------------------------------------------------------------
+# Multica
+# ---------------------------------------------------------------------------
 multica:
   workspace: E:\codex\multica
   materials: 03_Multica
-  status: materials_organized_not_started
-  stage: 阶段0 未开始
+  status: pilot_attempted_daemon_stopped
+  stage: 阶段0 未完成（守护进程当前未运行）
+  pilot_20260921:
+    issue: ANS-20
+    issue_id: 01a0c02e-3e12-745e-ac85-3c576b920dd5
+    assignee: Mika (d5a17edc-202a-45aa-925e-205e532fddd1)
+    run: 01a0c035-f526-7d47-ad9e-6f3e0a29b418
+    result: cancelled_after_verified_audit
+    verified: 代理确实读取了项目上下文并跑通 npm run verify（VERIFY PASS）
+    not_verified: 完成本地检查后长时间未提交最终结果即被取消 —— 不算 Multica 自动闭环成功
+    boundary: Issue 的 project_id 仍为空，靠绝对路径访问本地仓库；需先绑定 Multica Project/仓库映射
+    receipt: E:\codex\multica\projects\天宫漫剧\receipts\2026-09-21-multica-pilot-handoff.md
+
+# ---------------------------------------------------------------------------
+# 三条成片（已制作完成，未发布）
+# ---------------------------------------------------------------------------
+drafts_unpublished:
+  status: ready_not_published
+  checked: 2026-09-21
+  items:
+    - account: 念念带货屋
+      path: E:\codex\niannianai\zimeiti\drafts\daihuowu-首条-20260904
+      files: 16
+    - account: 念念制片厂
+      path: E:\codex\niannianai\zimeiti\drafts\zhipinchang-首条-20260904
+      files: 18
+    - account: 念念AI社
+      path: E:\codex\niannianai\zimeiti\drafts\aidaihuo-AI社首条-20260904
+      files: 19
+  note: 发布永远是用户本人动作；系统只准备发布包
 
 workspace_hygiene:
-  status: cleaned_20260916
+  status: cleaned_20260921
   root_entries: 23
   quarantine: E:\codex\_quarantine\Claw-20260916
   quarantine_reason: 含真实凭据的历史文件与 Vercel 构建快照
-  last_pass: 2026-09-16 清理 4 处空残留目录并修正 3 处陈旧路径
+  last_pass: 2026-09-21 对齐权威状态文件、把 .workbuddy-ai 纳入忽略、回写天宫漫剧索引层
+
+# ---------------------------------------------------------------------------
+# 外部索引层回写（不搬动原始生产目录，只改索引与控制台里的过期描述）
+# ---------------------------------------------------------------------------
+external_index_sync:
+  date: 2026-09-21
+  reason: 出图环节已于 2026-09-13 全部结束，但索引层仍写着「待授权出图 / 待重出 / 待生成」，会把新线程带偏
+  scope: 只改索引与控制台文档里的状态描述，不动任何原始生产目录、不动任何图片文件
+  files:
+    - E:\codex\multica\projects\天宫漫剧\README.md
+    - E:\codex\multica\projects\天宫漫剧\rendered\上集\assets\资产图索引.md
+    - E:\codex\multica\projects\天宫漫剧\rendered\中集\assets\资产图索引.md
+    - E:\codex\multica\projects\天宫漫剧\rendered\下集\assets\资产图索引.md
+  changed_to:
+    M07_M08: 已验收（2026-09-13 拍板）
+    M01_M06_M09_M10: 已出图·待老大看图拍板
+    rendered: 三集 Seedance 2.5 提示词包（18 段）已落盘；成片待生成
+  authoritative_source: E:\codex\multica\projects\天宫漫剧\project_state.yaml
 
 next_actions:
-  - 用户授权：真实出图端到端测试 1 张（约 6 积分）
-  - 用户拍板：M03/M04 两条 receipt_pending 改标 page_reported_failed（已查明平台判失败，建议改）
+  - 用户授权：真实出图端到端测试 1 张（约 6 积分，9:16）—— 这是"稳定拿到 MJ 产出"的最后一格
+  - 用户拍板：M03/M04 两条 receipt_pending 改标 page_reported_failed（已查明平台判失败，积分已退回）
   - 用户拍板：出图前自检加一道提示词长度闸门（免费）
   - 用户拍板：人物设定图提示词瘦身，降低翻译歧义概率（免费，改完先给用户过目）
-  - 用户操作：画布网页点一次连接，打通画布读写
-  - 用户操作：启动 Multica 阶段0（代理在线 -> 运行时可用 -> 并发 1 改 3）
-  - 画布打通后：把 13 张验收图导入画布逐张判定
+  - 用户操作：看图拍板 8 张（M01/M02/M03/M04/M05/M06/M09/M10）—— 双击 01_画布与验收\验收台\0_打开验收台.cmd
+  - 用户操作：Multica 阶段0（代理在线 -> 运行时可用 -> 并发 1 改 3），并先绑定 Issue 的 project_id
+  - 用户操作：需要时恢复画布 Agent（当前已停），再在网页点一次连接

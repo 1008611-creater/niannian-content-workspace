@@ -32,6 +32,7 @@ outputs/
 08_其他项目/
 01_画布与验收/
 .workbuddy/
+.workbuddy-ai/
 收件箱/
 
 # --- engine 下的大块第三方与运行时目录 ---
