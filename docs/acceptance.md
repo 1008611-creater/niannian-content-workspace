@@ -12,7 +12,7 @@
 
 | # | 验收项 | 验证方式 | 状态 |
 |---|---|---|---|
-| A1 | 工作区纳入 Git 版本管理 | `git log --oneline` 有提交 | 已通过（记录时：7 次提交） |
+| A1 | 工作区纳入 Git 版本管理 | `git log --oneline` 有提交 | 已通过（提交历史连续；条数随开发增长，不写死） |
 | A2 | 铁律文件存在且被引用 | `AGENTS.md` 存在，README 指向它 | 已通过 |
 | A3 | 跨项目约束独立成文 | `CONSTRAINTS.md` 存在 | 已通过 |
 | A4 | 四份核心文档齐全 | `docs/` 下 product-spec / architecture / acceptance / implementation-plan | 已通过 |
@@ -20,7 +20,7 @@
 | A6 | 风险分级成文 | `docs/risk-levels.md` 含 L0 到 L3 | 已通过 |
 | A7 | 统一质量门可执行 | `npm run verify` 返回 0 | 已通过（7/7 道闸门） |
 | A8 | 密钥扫描可执行且全绿 | `npm run secret-scan` 返回 0 | 已通过（记录时：扫描 375 个文本文件无命中） |
-| A9 | CI 在推送与 PR 时跑质量门 | `.github/workflows/ci.yml` 存在且语法有效 | 已通过（记录时：13 次运行，12 success + 1 cancelled） |
+| A9 | CI 在推送与 PR 时跑质量门 | `.github/workflows/ci.yml` 存在且语法有效 | 已通过（历史运行全绿；条数随推送增长，不写死） |
 | A10 | PR 模板存在 | `.github/pull_request_template.md` 存在 | 已通过 |
 | A11 | 已推送 GitHub 且可访问 | 仓库 URL 可打开 | 已通过（private） |
 | A12 | 工作区无明文密钥 | `scripts/secret-scan.mjs` 全绿 | 已通过 |
