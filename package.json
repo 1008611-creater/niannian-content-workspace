@@ -20,6 +20,6 @@
     "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
-    "ssh2": "^1.17.0"
+    "ssh2": "^2.0.0"
   }
 }
